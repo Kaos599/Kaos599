@@ -6,10 +6,6 @@ I’m **Harsh Dayal**. I’m obsessed with the engineering behind products that 
   <a href="https://harshdayal.dev/minimal"><picture><source media="(max-width: 374px)" srcset="assets/badge-portfolio-small.svg"><img src="assets/badge-portfolio.svg" alt="Portfolio" height="44"></picture></a>&emsp;<a href="mailto:harshdayal13@gmail.com"><picture><source media="(max-width: 374px)" srcset="assets/badge-email-small.svg"><img src="assets/badge-email.svg" alt="Email" height="44"></picture></a>&emsp;<a href="https://medium.com/@dayal700007"><picture><source media="(max-width: 374px)" srcset="assets/badge-medium-small.svg"><img src="assets/badge-medium.svg" alt="Medium" height="44"></picture></a>
 </p>
 
-## How I picture an AI agent
-
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/agent-board.svg#still"><img src="assets/agent-board.svg" alt="An agent motherboard with a Cat Inside sticker. Memory recalls facts, context selects evidence, tools return results, and evaluations check the agent’s work." width="100%"></picture>
-
 ## Things I’ve built
 
 [<img align="right" src="assets/card-maglev.svg" alt="" width="75">**Maglev**](https://github.com/Kaos599/Maglev) · Android<br>
