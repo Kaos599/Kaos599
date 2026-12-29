@@ -2,9 +2,6 @@
 <title id="title">Inside an AI agent</title>
 <desc id="desc">An isometric circuit board. Memory and context supply the agent. Tools return observations and evals check traces against reference answers. A Cat Inside sticker sits in the corner.</desc>
 <defs>
-<pattern id="bg" width="20" height="20" patternUnits="userSpaceOnUse">
-<circle cx="1" cy="1" r="1" fill="#2c3a42"/>
-</pattern>
 <pattern id="etch" width="4" height="4" patternUnits="userSpaceOnUse">
 <path d="M0 0h2v2H0zM2 2h2v2H2z" fill="#423324"/>
 </pattern>
@@ -34,110 +31,27 @@
 <circle cx="0" cy="0" r="12" fill="#9ba8a7"/>
 <path d="M-8 0H8M0-8V8" fill="none" stroke="#0a0e13" stroke-width="3" />
 </g>
-<g id="pins0">
-<rect x="-31" y="35" width="5" height="16" fill="#956548"/>
-<rect x="-31" y="33" width="4" height="15" fill="#fed693"/>
-<rect x="-31" y="41" width="4" height="3" fill="#fff2c8"/>
+<g id="pins-row">
+<path fill="#956548" d="M-31 35h5v16h-5zM-19 35h5v16h-5zM-7 35h5v16h-5zM5 35h5v16h-5zM17 35h5v16h-5zM29 35h5v16h-5z"/>
+<path fill="#fed693" d="M-31 33h4v15h-4zM-19 33h4v15h-4zM-7 33h4v15h-4zM5 33h4v15h-4zM17 33h4v15h-4zM29 33h4v15h-4z"/>
+<path fill="#fff2c8" d="M-31 41h4v3h-4zM-19 41h4v3h-4zM-7 41h4v3h-4zM5 41h4v3h-4zM17 41h4v3h-4zM29 41h4v3h-4z"/>
 </g>
-<g id="pins1">
-<rect x="-19" y="35" width="5" height="16" fill="#956548"/>
-<rect x="-19" y="33" width="4" height="15" fill="#fed693"/>
-<rect x="-19" y="41" width="4" height="3" fill="#fff2c8"/>
+<g id="pins">
+  <use href="#pins-row" transform="rotate(0)"/>
+  <use href="#pins-row" transform="rotate(90)"/>
+  <use href="#pins-row" transform="rotate(180)"/>
+  <use href="#pins-row" transform="rotate(270)"/>
 </g>
-<g id="pins2">
-<rect x="-7" y="35" width="5" height="16" fill="#956548"/>
-<rect x="-7" y="33" width="4" height="15" fill="#fed693"/>
-<rect x="-7" y="41" width="4" height="3" fill="#fff2c8"/>
+<g id="core-pins-row">
+<path fill="#956548" d="M-64 68h5v16h-5zM-55 68h5v16h-5zM-46 68h5v16h-5zM-37 68h5v16h-5zM-28 68h5v16h-5zM-19 68h5v16h-5zM-10 68h5v16h-5zM-1 68h5v16h-5zM8 68h5v16h-5zM17 68h5v16h-5zM26 68h5v16h-5zM35 68h5v16h-5zM44 68h5v16h-5zM53 68h5v16h-5zM62 68h5v16h-5z"/>
+<path fill="#fed693" d="M-64 66h4v15h-4zM-55 66h4v15h-4zM-46 66h4v15h-4zM-37 66h4v15h-4zM-28 66h4v15h-4zM-19 66h4v15h-4zM-10 66h4v15h-4zM-1 66h4v15h-4zM8 66h4v15h-4zM17 66h4v15h-4zM26 66h4v15h-4zM35 66h4v15h-4zM44 66h4v15h-4zM53 66h4v15h-4zM62 66h4v15h-4z"/>
+<path fill="#fff2c8" d="M-64 74h4v3h-4zM-55 74h4v3h-4zM-46 74h4v3h-4zM-37 74h4v3h-4zM-28 74h4v3h-4zM-19 74h4v3h-4zM-10 74h4v3h-4zM-1 74h4v3h-4zM8 74h4v3h-4zM17 74h4v3h-4zM26 74h4v3h-4zM35 74h4v3h-4zM44 74h4v3h-4zM53 74h4v3h-4zM62 74h4v3h-4z"/>
 </g>
-<g id="pins3">
-<rect x="5" y="35" width="5" height="16" fill="#956548"/>
-<rect x="5" y="33" width="4" height="15" fill="#fed693"/>
-<rect x="5" y="41" width="4" height="3" fill="#fff2c8"/>
-</g>
-<g id="pins4">
-<rect x="17" y="35" width="5" height="16" fill="#956548"/>
-<rect x="17" y="33" width="4" height="15" fill="#fed693"/>
-<rect x="17" y="41" width="4" height="3" fill="#fff2c8"/>
-</g>
-<g id="pins5">
-<rect x="29" y="35" width="5" height="16" fill="#956548"/>
-<rect x="29" y="33" width="4" height="15" fill="#fed693"/>
-<rect x="29" y="41" width="4" height="3" fill="#fff2c8"/>
-</g>
-<g id="pins6">
-<rect x="-64" y="68" width="5" height="16" fill="#956548"/>
-<rect x="-64" y="66" width="4" height="15" fill="#fed693"/>
-<rect x="-64" y="74" width="4" height="3" fill="#fff2c8"/>
-</g>
-<g id="pins7">
-<rect x="-55" y="68" width="5" height="16" fill="#956548"/>
-<rect x="-55" y="66" width="4" height="15" fill="#fed693"/>
-<rect x="-55" y="74" width="4" height="3" fill="#fff2c8"/>
-</g>
-<g id="pins8">
-<rect x="-46" y="68" width="5" height="16" fill="#956548"/>
-<rect x="-46" y="66" width="4" height="15" fill="#fed693"/>
-<rect x="-46" y="74" width="4" height="3" fill="#fff2c8"/>
-</g>
-<g id="pins9">
-<rect x="-37" y="68" width="5" height="16" fill="#956548"/>
-<rect x="-37" y="66" width="4" height="15" fill="#fed693"/>
-<rect x="-37" y="74" width="4" height="3" fill="#fff2c8"/>
-</g>
-<g id="pins10">
-<rect x="-28" y="68" width="5" height="16" fill="#956548"/>
-<rect x="-28" y="66" width="4" height="15" fill="#fed693"/>
-<rect x="-28" y="74" width="4" height="3" fill="#fff2c8"/>
-</g>
-<g id="pins11">
-<rect x="-19" y="68" width="5" height="16" fill="#956548"/>
-<rect x="-19" y="66" width="4" height="15" fill="#fed693"/>
-<rect x="-19" y="74" width="4" height="3" fill="#fff2c8"/>
-</g>
-<g id="pins12">
-<rect x="-10" y="68" width="5" height="16" fill="#956548"/>
-<rect x="-10" y="66" width="4" height="15" fill="#fed693"/>
-<rect x="-10" y="74" width="4" height="3" fill="#fff2c8"/>
-</g>
-<g id="pins13">
-<rect x="-1" y="68" width="5" height="16" fill="#956548"/>
-<rect x="-1" y="66" width="4" height="15" fill="#fed693"/>
-<rect x="-1" y="74" width="4" height="3" fill="#fff2c8"/>
-</g>
-<g id="pins14">
-<rect x="8" y="68" width="5" height="16" fill="#956548"/>
-<rect x="8" y="66" width="4" height="15" fill="#fed693"/>
-<rect x="8" y="74" width="4" height="3" fill="#fff2c8"/>
-</g>
-<g id="pins15">
-<rect x="17" y="68" width="5" height="16" fill="#956548"/>
-<rect x="17" y="66" width="4" height="15" fill="#fed693"/>
-<rect x="17" y="74" width="4" height="3" fill="#fff2c8"/>
-</g>
-<g id="pins16">
-<rect x="26" y="68" width="5" height="16" fill="#956548"/>
-<rect x="26" y="66" width="4" height="15" fill="#fed693"/>
-<rect x="26" y="74" width="4" height="3" fill="#fff2c8"/>
-</g>
-<g id="pins17">
-<rect x="35" y="68" width="5" height="16" fill="#956548"/>
-<rect x="35" y="66" width="4" height="15" fill="#fed693"/>
-<rect x="35" y="74" width="4" height="3" fill="#fff2c8"/>
-</g>
-<g id="pins18">
-<rect x="44" y="68" width="5" height="16" fill="#956548"/>
-<rect x="44" y="66" width="4" height="15" fill="#fed693"/>
-<rect x="44" y="74" width="4" height="3" fill="#fff2c8"/>
-</g>
-<g id="pins19">
-<rect x="53" y="68" width="5" height="16" fill="#956548"/>
-<rect x="53" y="66" width="4" height="15" fill="#fed693"/>
-<rect x="53" y="74" width="4" height="3" fill="#fff2c8"/>
-</g>
-<g id="pins20">
-<rect x="62" y="68" width="5" height="16" fill="#956548"/>
-<rect x="62" y="66" width="4" height="15" fill="#fed693"/>
-<rect x="62" y="74" width="4" height="3" fill="#fff2c8"/>
+<g id="core-pins">
+  <use href="#core-pins-row" transform="rotate(0)"/>
+  <use href="#core-pins-row" transform="rotate(90)"/>
+  <use href="#core-pins-row" transform="rotate(180)"/>
+  <use href="#core-pins-row" transform="rotate(270)"/>
 </g>
 </defs>
 <style>
@@ -177,25 +91,25 @@
 </style>
 <g id="still">
 <rect x="0" y="0" width="1200" height="652" fill="#0a0e13"/>
-<rect x="0" y="0" width="1200" height="652" fill="url(#bg)"/>
+<path d="M1 1H1200M1 21H1200M1 41H1200M1 61H1200M1 81H1200M1 101H1200M1 121H1200M1 141H1200M1 161H1200M1 181H1200M1 201H1200M1 221H1200M1 241H1200M1 261H1200M1 281H1200M1 301H1200M1 321H1200M1 341H1200M1 361H1200M1 381H1200M1 401H1200M1 421H1200M1 441H1200M1 461H1200M1 481H1200M1 501H1200M1 521H1200M1 541H1200M1 561H1200M1 581H1200M1 601H1200M1 621H1200M1 641H1200" stroke="#2c3a42" stroke-width="2" stroke-linecap="round" stroke-dasharray=".01 19.99"/>
 <path d="M60 333L600 50 1140 333 600 618Z" fill="none" stroke="#3f5259" stroke-width="1.5" stroke-dasharray="6 9"/>
-<g transform="matrix(1 .525 -1 .525 600 346)">
-<rect x="-223" y="-223" width="446" height="446" fill="#0b1018"/>
+<g transform="translate(600 346)">
+<path d="M-446 0L0 234.15 446 0V-5L0 229.15 -446 -5Z" fill="#0b1018"/>
 </g>
-<g transform="matrix(1 .525 -1 .525 600 342)">
-<rect x="-223" y="-223" width="446" height="446" fill="#476464"/>
+<g transform="translate(600 342)">
+<path d="M-446 0L0 234.15 446 0V-5L0 229.15 -446 -5Z" fill="#476464"/>
 </g>
-<g transform="matrix(1 .525 -1 .525 600 338)">
-<rect x="-223" y="-223" width="446" height="446" fill="#12202a"/>
+<g transform="translate(600 338)">
+<path d="M-446 0L0 234.15 446 0V-5L0 229.15 -446 -5Z" fill="#12202a"/>
 </g>
-<g transform="matrix(1 .525 -1 .525 600 334)">
-<rect x="-223" y="-223" width="446" height="446" fill="#0e141e"/>
+<g transform="translate(600 334)">
+<path d="M-446 0L0 234.15 446 0V-5L0 229.15 -446 -5Z" fill="#0e141e"/>
 </g>
-<g transform="matrix(1 .525 -1 .525 600 330)">
-<rect x="-223" y="-223" width="446" height="446" fill="#ffa54a"/>
+<g transform="translate(600 330)">
+<path d="M-446 0L0 234.15 446 0V-5L0 229.15 -446 -5Z" fill="#ffa54a"/>
 </g>
-<g transform="matrix(1 .525 -1 .525 600 327)">
-<rect x="-223" y="-223" width="446" height="446" fill="#203133"/>
+<g transform="translate(600 327)">
+<path d="M-446 0L0 234.15 446 0V-5L0 229.15 -446 -5Z" fill="#203133"/>
 </g>
 <g transform="matrix(1 .525 -1 .525 600 322)">
 <rect x="-223" y="-223" width="446" height="446" fill="url(#pcb)" stroke="#96e3dd" stroke-width="2"/>
@@ -520,78 +434,7 @@
 <g transform="matrix(1 .525 -1 .525 600 308)">
 <g transform="translate(-150 0)">
 <g transform="translate(0 0)">
-<g transform="rotate(0)">
-<use href="#pins0"/>
-</g>
-<g transform="rotate(90)">
-<use href="#pins0"/>
-</g>
-<g transform="rotate(180)">
-<use href="#pins0"/>
-</g>
-<g transform="rotate(270)">
-<use href="#pins0"/>
-</g>
-<g transform="rotate(0)">
-<use href="#pins1"/>
-</g>
-<g transform="rotate(90)">
-<use href="#pins1"/>
-</g>
-<g transform="rotate(180)">
-<use href="#pins1"/>
-</g>
-<g transform="rotate(270)">
-<use href="#pins1"/>
-</g>
-<g transform="rotate(0)">
-<use href="#pins2"/>
-</g>
-<g transform="rotate(90)">
-<use href="#pins2"/>
-</g>
-<g transform="rotate(180)">
-<use href="#pins2"/>
-</g>
-<g transform="rotate(270)">
-<use href="#pins2"/>
-</g>
-<g transform="rotate(0)">
-<use href="#pins3"/>
-</g>
-<g transform="rotate(90)">
-<use href="#pins3"/>
-</g>
-<g transform="rotate(180)">
-<use href="#pins3"/>
-</g>
-<g transform="rotate(270)">
-<use href="#pins3"/>
-</g>
-<g transform="rotate(0)">
-<use href="#pins4"/>
-</g>
-<g transform="rotate(90)">
-<use href="#pins4"/>
-</g>
-<g transform="rotate(180)">
-<use href="#pins4"/>
-</g>
-<g transform="rotate(270)">
-<use href="#pins4"/>
-</g>
-<g transform="rotate(0)">
-<use href="#pins5"/>
-</g>
-<g transform="rotate(90)">
-<use href="#pins5"/>
-</g>
-<g transform="rotate(180)">
-<use href="#pins5"/>
-</g>
-<g transform="rotate(270)">
-<use href="#pins5"/>
-</g>
+<use href="#pins"/>
 <rect x="-39" y="-39" width="78" height="78" fill="#12171b" stroke="#96e3dd" stroke-width="1.7"/>
 <rect x="-33" y="-33" width="66" height="66" fill="#202731" stroke="#856d56" stroke-width="1"/>
 <rect x="-27" y="-27" width="54" height="54" fill="url(#die)" stroke="#96e3dd" stroke-width="1"/>
@@ -616,78 +459,7 @@
 <g transform="matrix(1 .525 -1 .525 600 308)">
 <g transform="translate(0 -150)">
 <g transform="translate(0 0)">
-<g transform="rotate(0)">
-<use href="#pins0"/>
-</g>
-<g transform="rotate(90)">
-<use href="#pins0"/>
-</g>
-<g transform="rotate(180)">
-<use href="#pins0"/>
-</g>
-<g transform="rotate(270)">
-<use href="#pins0"/>
-</g>
-<g transform="rotate(0)">
-<use href="#pins1"/>
-</g>
-<g transform="rotate(90)">
-<use href="#pins1"/>
-</g>
-<g transform="rotate(180)">
-<use href="#pins1"/>
-</g>
-<g transform="rotate(270)">
-<use href="#pins1"/>
-</g>
-<g transform="rotate(0)">
-<use href="#pins2"/>
-</g>
-<g transform="rotate(90)">
-<use href="#pins2"/>
-</g>
-<g transform="rotate(180)">
-<use href="#pins2"/>
-</g>
-<g transform="rotate(270)">
-<use href="#pins2"/>
-</g>
-<g transform="rotate(0)">
-<use href="#pins3"/>
-</g>
-<g transform="rotate(90)">
-<use href="#pins3"/>
-</g>
-<g transform="rotate(180)">
-<use href="#pins3"/>
-</g>
-<g transform="rotate(270)">
-<use href="#pins3"/>
-</g>
-<g transform="rotate(0)">
-<use href="#pins4"/>
-</g>
-<g transform="rotate(90)">
-<use href="#pins4"/>
-</g>
-<g transform="rotate(180)">
-<use href="#pins4"/>
-</g>
-<g transform="rotate(270)">
-<use href="#pins4"/>
-</g>
-<g transform="rotate(0)">
-<use href="#pins5"/>
-</g>
-<g transform="rotate(90)">
-<use href="#pins5"/>
-</g>
-<g transform="rotate(180)">
-<use href="#pins5"/>
-</g>
-<g transform="rotate(270)">
-<use href="#pins5"/>
-</g>
+<use href="#pins"/>
 <rect x="-39" y="-39" width="78" height="78" fill="#12171b" stroke="#96e3dd" stroke-width="1.7"/>
 <rect x="-33" y="-33" width="66" height="66" fill="#202731" stroke="#856d56" stroke-width="1"/>
 <rect x="-27" y="-27" width="54" height="54" fill="url(#die)" stroke="#96e3dd" stroke-width="1"/>
@@ -719,186 +491,7 @@
 <g transform="matrix(1 .525 -1 .525 600 296)">
 <g transform="translate(0 0)">
 <g transform="translate(0 0)">
-<g transform="rotate(0)">
-<use href="#pins6"/>
-</g>
-<g transform="rotate(90)">
-<use href="#pins6"/>
-</g>
-<g transform="rotate(180)">
-<use href="#pins6"/>
-</g>
-<g transform="rotate(270)">
-<use href="#pins6"/>
-</g>
-<g transform="rotate(0)">
-<use href="#pins7"/>
-</g>
-<g transform="rotate(90)">
-<use href="#pins7"/>
-</g>
-<g transform="rotate(180)">
-<use href="#pins7"/>
-</g>
-<g transform="rotate(270)">
-<use href="#pins7"/>
-</g>
-<g transform="rotate(0)">
-<use href="#pins8"/>
-</g>
-<g transform="rotate(90)">
-<use href="#pins8"/>
-</g>
-<g transform="rotate(180)">
-<use href="#pins8"/>
-</g>
-<g transform="rotate(270)">
-<use href="#pins8"/>
-</g>
-<g transform="rotate(0)">
-<use href="#pins9"/>
-</g>
-<g transform="rotate(90)">
-<use href="#pins9"/>
-</g>
-<g transform="rotate(180)">
-<use href="#pins9"/>
-</g>
-<g transform="rotate(270)">
-<use href="#pins9"/>
-</g>
-<g transform="rotate(0)">
-<use href="#pins10"/>
-</g>
-<g transform="rotate(90)">
-<use href="#pins10"/>
-</g>
-<g transform="rotate(180)">
-<use href="#pins10"/>
-</g>
-<g transform="rotate(270)">
-<use href="#pins10"/>
-</g>
-<g transform="rotate(0)">
-<use href="#pins11"/>
-</g>
-<g transform="rotate(90)">
-<use href="#pins11"/>
-</g>
-<g transform="rotate(180)">
-<use href="#pins11"/>
-</g>
-<g transform="rotate(270)">
-<use href="#pins11"/>
-</g>
-<g transform="rotate(0)">
-<use href="#pins12"/>
-</g>
-<g transform="rotate(90)">
-<use href="#pins12"/>
-</g>
-<g transform="rotate(180)">
-<use href="#pins12"/>
-</g>
-<g transform="rotate(270)">
-<use href="#pins12"/>
-</g>
-<g transform="rotate(0)">
-<use href="#pins13"/>
-</g>
-<g transform="rotate(90)">
-<use href="#pins13"/>
-</g>
-<g transform="rotate(180)">
-<use href="#pins13"/>
-</g>
-<g transform="rotate(270)">
-<use href="#pins13"/>
-</g>
-<g transform="rotate(0)">
-<use href="#pins14"/>
-</g>
-<g transform="rotate(90)">
-<use href="#pins14"/>
-</g>
-<g transform="rotate(180)">
-<use href="#pins14"/>
-</g>
-<g transform="rotate(270)">
-<use href="#pins14"/>
-</g>
-<g transform="rotate(0)">
-<use href="#pins15"/>
-</g>
-<g transform="rotate(90)">
-<use href="#pins15"/>
-</g>
-<g transform="rotate(180)">
-<use href="#pins15"/>
-</g>
-<g transform="rotate(270)">
-<use href="#pins15"/>
-</g>
-<g transform="rotate(0)">
-<use href="#pins16"/>
-</g>
-<g transform="rotate(90)">
-<use href="#pins16"/>
-</g>
-<g transform="rotate(180)">
-<use href="#pins16"/>
-</g>
-<g transform="rotate(270)">
-<use href="#pins16"/>
-</g>
-<g transform="rotate(0)">
-<use href="#pins17"/>
-</g>
-<g transform="rotate(90)">
-<use href="#pins17"/>
-</g>
-<g transform="rotate(180)">
-<use href="#pins17"/>
-</g>
-<g transform="rotate(270)">
-<use href="#pins17"/>
-</g>
-<g transform="rotate(0)">
-<use href="#pins18"/>
-</g>
-<g transform="rotate(90)">
-<use href="#pins18"/>
-</g>
-<g transform="rotate(180)">
-<use href="#pins18"/>
-</g>
-<g transform="rotate(270)">
-<use href="#pins18"/>
-</g>
-<g transform="rotate(0)">
-<use href="#pins19"/>
-</g>
-<g transform="rotate(90)">
-<use href="#pins19"/>
-</g>
-<g transform="rotate(180)">
-<use href="#pins19"/>
-</g>
-<g transform="rotate(270)">
-<use href="#pins19"/>
-</g>
-<g transform="rotate(0)">
-<use href="#pins20"/>
-</g>
-<g transform="rotate(90)">
-<use href="#pins20"/>
-</g>
-<g transform="rotate(180)">
-<use href="#pins20"/>
-</g>
-<g transform="rotate(270)">
-<use href="#pins20"/>
-</g>
+<use href="#core-pins"/>
 <rect x="-72" y="-72" width="144" height="144" fill="#12171b" stroke="#ffbb67" stroke-width="1.7"/>
 <rect x="-66" y="-66" width="132" height="132" fill="#202731" stroke="#856d56" stroke-width="1"/>
 <rect x="-60" y="-60" width="120" height="120" fill="url(#die)" stroke="#ffbb67" stroke-width="1"/>
@@ -931,78 +524,7 @@
 <g transform="matrix(1 .525 -1 .525 600 308)">
 <g transform="translate(0 150)">
 <g transform="translate(0 0)">
-<g transform="rotate(0)">
-<use href="#pins0"/>
-</g>
-<g transform="rotate(90)">
-<use href="#pins0"/>
-</g>
-<g transform="rotate(180)">
-<use href="#pins0"/>
-</g>
-<g transform="rotate(270)">
-<use href="#pins0"/>
-</g>
-<g transform="rotate(0)">
-<use href="#pins1"/>
-</g>
-<g transform="rotate(90)">
-<use href="#pins1"/>
-</g>
-<g transform="rotate(180)">
-<use href="#pins1"/>
-</g>
-<g transform="rotate(270)">
-<use href="#pins1"/>
-</g>
-<g transform="rotate(0)">
-<use href="#pins2"/>
-</g>
-<g transform="rotate(90)">
-<use href="#pins2"/>
-</g>
-<g transform="rotate(180)">
-<use href="#pins2"/>
-</g>
-<g transform="rotate(270)">
-<use href="#pins2"/>
-</g>
-<g transform="rotate(0)">
-<use href="#pins3"/>
-</g>
-<g transform="rotate(90)">
-<use href="#pins3"/>
-</g>
-<g transform="rotate(180)">
-<use href="#pins3"/>
-</g>
-<g transform="rotate(270)">
-<use href="#pins3"/>
-</g>
-<g transform="rotate(0)">
-<use href="#pins4"/>
-</g>
-<g transform="rotate(90)">
-<use href="#pins4"/>
-</g>
-<g transform="rotate(180)">
-<use href="#pins4"/>
-</g>
-<g transform="rotate(270)">
-<use href="#pins4"/>
-</g>
-<g transform="rotate(0)">
-<use href="#pins5"/>
-</g>
-<g transform="rotate(90)">
-<use href="#pins5"/>
-</g>
-<g transform="rotate(180)">
-<use href="#pins5"/>
-</g>
-<g transform="rotate(270)">
-<use href="#pins5"/>
-</g>
+<use href="#pins"/>
 <rect x="-39" y="-39" width="78" height="78" fill="#12171b" stroke="#ffbb67" stroke-width="1.7"/>
 <rect x="-33" y="-33" width="66" height="66" fill="#202731" stroke="#856d56" stroke-width="1"/>
 <rect x="-27" y="-27" width="54" height="54" fill="url(#die)" stroke="#ffbb67" stroke-width="1"/>
@@ -1027,78 +549,7 @@
 <g transform="matrix(1 .525 -1 .525 600 308)">
 <g transform="translate(150 0)">
 <g transform="translate(0 0)">
-<g transform="rotate(0)">
-<use href="#pins0"/>
-</g>
-<g transform="rotate(90)">
-<use href="#pins0"/>
-</g>
-<g transform="rotate(180)">
-<use href="#pins0"/>
-</g>
-<g transform="rotate(270)">
-<use href="#pins0"/>
-</g>
-<g transform="rotate(0)">
-<use href="#pins1"/>
-</g>
-<g transform="rotate(90)">
-<use href="#pins1"/>
-</g>
-<g transform="rotate(180)">
-<use href="#pins1"/>
-</g>
-<g transform="rotate(270)">
-<use href="#pins1"/>
-</g>
-<g transform="rotate(0)">
-<use href="#pins2"/>
-</g>
-<g transform="rotate(90)">
-<use href="#pins2"/>
-</g>
-<g transform="rotate(180)">
-<use href="#pins2"/>
-</g>
-<g transform="rotate(270)">
-<use href="#pins2"/>
-</g>
-<g transform="rotate(0)">
-<use href="#pins3"/>
-</g>
-<g transform="rotate(90)">
-<use href="#pins3"/>
-</g>
-<g transform="rotate(180)">
-<use href="#pins3"/>
-</g>
-<g transform="rotate(270)">
-<use href="#pins3"/>
-</g>
-<g transform="rotate(0)">
-<use href="#pins4"/>
-</g>
-<g transform="rotate(90)">
-<use href="#pins4"/>
-</g>
-<g transform="rotate(180)">
-<use href="#pins4"/>
-</g>
-<g transform="rotate(270)">
-<use href="#pins4"/>
-</g>
-<g transform="rotate(0)">
-<use href="#pins5"/>
-</g>
-<g transform="rotate(90)">
-<use href="#pins5"/>
-</g>
-<g transform="rotate(180)">
-<use href="#pins5"/>
-</g>
-<g transform="rotate(270)">
-<use href="#pins5"/>
-</g>
+<use href="#pins"/>
 <rect x="-39" y="-39" width="78" height="78" fill="#12171b" stroke="#ffbb67" stroke-width="1.7"/>
 <rect x="-33" y="-33" width="66" height="66" fill="#202731" stroke="#856d56" stroke-width="1"/>
 <rect x="-27" y="-27" width="54" height="54" fill="url(#die)" stroke="#ffbb67" stroke-width="1"/>

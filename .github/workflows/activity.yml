@@ -8,6 +8,7 @@ on:
     paths:
       - .github/workflows/activity.yml
       - scripts/refresh_activity.py
+      - scripts/language-icons.json
   workflow_dispatch:
 
 concurrency:
@@ -39,7 +40,7 @@ jobs:
 
       - name: Commit changed activity only
         run: |
-          git add -- README.md assets/activity.svg snake.html
+          git add -- README.md assets/activity.svg assets/activity-mobile.svg snake.html
           if git diff --cached --quiet; then
             echo "Profile activity is already current."
             exit 0

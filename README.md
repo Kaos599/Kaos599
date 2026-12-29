@@ -1,14 +1,12 @@
 # [<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-banner.svg#still"><img src="assets/hero-banner.svg" alt="Harsh Dayal · Kaos599" width="100%"></picture>](https://harshdayal.dev)
 
-I’m **Harsh Dayal**. I build AI agents and Android apps.
+I’m **Harsh Dayal**. I’m obsessed with the engineering behind products that look beautiful and feel effortless to use. That’s how I ended up benchmarking a black hole in a README.
 
 <p align="center">
   <a href="https://harshdayal.dev/minimal"><img src="assets/badge-portfolio.svg" alt="Portfolio" width="102" height="44"></a>&emsp;<a href="mailto:harshdayal13@gmail.com"><img src="assets/badge-email.svg" alt="Email" width="70" height="44"></a>&emsp;<a href="https://medium.com/@dayal700007"><img src="assets/badge-medium.svg" alt="Medium" width="80" height="44"></a>
 </p>
 
-## Why did the agent do that?
-
-“I already told you that.” My favorite bug report for an AI tutor. Did it forget, did the answer get cut from the prompt, or did a tool return stale data? Once I find out, that conversation becomes a test.
+## How I picture an AI agent
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/agent-board.svg#still"><img src="assets/agent-board.svg" alt="An agent motherboard with a Cat Inside sticker. Memory recalls facts, context selects evidence, tools return results, and evaluations check the agent’s work." width="100%"></picture>
 
@@ -75,7 +73,7 @@ I wrote a numerical methods visualizer to study for a final. This was technicall
 ## GitHub activity
 
 <!-- activity -->
-[<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/activity.svg#still"><img src="assets/activity.svg" alt="8,762 contributions from 28 Dec 2025 to 29 Dec 2026. 282 this week. Current streak of 105 weeks. Longest streak of 105 weeks. 2,056 stars and 125 forks across 70 public repositories. I’ve opened 1,275 public pull requests and 80 public issues. Languages by bytes, excluding forks. TypeScript 35.0%, Kotlin 19.5%, Rust 17.3%, Python 12.7%, TLA 7.4%, Jupyter Notebook 4.8%, JavaScript 1.5%, Other 1.8%." width="100%"></picture>](https://github.com/Kaos599?tab=overview)
+[<picture><source media="(max-width: 700px) and (prefers-reduced-motion: reduce)" srcset="assets/activity-mobile.svg#still"><source media="(max-width: 700px)" srcset="assets/activity-mobile.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/activity.svg#still"><img src="assets/activity.svg" alt="8,762 contributions from 28 Dec 2025 to 29 Dec 2026. 282 this week. Current streak of 105 weeks. Longest streak of 105 weeks. 2,056 stars and 125 forks across 70 public repositories. I’ve opened 1,275 public pull requests and 80 public issues. Languages by bytes, excluding forks. TypeScript 35.0%, Kotlin 19.5%, Rust 17.3%, Python 12.7%, TLA 7.4%, Jupyter Notebook 4.8%, JavaScript 1.5%, Other 1.8%." width="100%"></picture>](https://github.com/Kaos599?tab=overview)
 
 **8,762 contributions** · 28 Dec 2025 – 29 Dec 2026 · **282** this week
 <!-- /activity -->

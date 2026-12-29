@@ -75,7 +75,7 @@ class EngineTests(unittest.TestCase):
         with TemporaryDirectory() as folder:
             root = Path(folder)
             (root/'assets').mkdir()
-            files = ['README.md','snake.html','assets/activity.svg']
+            files = ['README.md','snake.html','assets/activity.svg','assets/activity-mobile.svg']
             for name in files:
                 copyfile(activity.ROOT/name, root/name)
             def run():
@@ -89,7 +89,11 @@ class EngineTests(unittest.TestCase):
             self.assertIn('alt="1,001 contributions', first[0])
             self.assertIn('Longest streak of 2 weeks', first[0])
             self.assertIn('const grid = [1000, 0', first[1])
-            ET.fromstring(first[2])
+            for graphic in first[2:]:
+                ET.fromstring(graphic)
+                self.assertIn('C++', graphic)
+                self.assertIn('1,001 contributions', graphic)
+                self.assertIn(activity.LANGUAGE_ICONS['C++'], graphic)
             (root/'snake.html').write_text('broken')
             (root/'README.md').write_text(first[0].replace('1,001 contributions', '999 contributions'))
             with self.assertRaises(ValueError):
@@ -132,3 +136,48 @@ class EngineTests(unittest.TestCase):
         self.assertEqual(sum(grid), 1028)
         self.assertEqual(art.split('<mask')[1], old_svg.split('<mask')[1])
         self.assertIn('fill="'+activity.COLORS[4]+'"', art)
+
+    def test_language_icons_follow_the_name_across_rank_changes(self):
+        names = ['TypeScript', 'Kotlin', 'Rust', 'Python', 'TLA', 'Jupyter Notebook', 'JavaScript', 'Other']
+        def glyphs(order):
+            art = ''.join(activity.language_chart([(name, 1/8) for name in order]))
+            root = ET.fromstring('<svg>'+art+'</svg>')
+            self.assertNotIn('href=', art)
+            self.assertEqual(len(root.findall('g')), len(order))
+            return {name: b"".join(map(ET.tostring, group)) for name, group in zip(order, root.findall('g'))}
+        first = glyphs(names)
+        self.assertEqual(len(set(first.values())), 8)
+        self.assertEqual(first, glyphs(names[::-1]))
+        self.assertNotIn(glyphs(['A&B'])['A&B'], first.values())
+
+    def test_mobile_activity_includes_same_days_and_language_shares(self):
+        days, _ = activity.parse_calendar(calendar())
+        stats = activity.aggregate(PAGES)
+        svg, text, grid = activity.snapshot(days, days, stats, compact=True)
+        self.assertIn('assets/activity-mobile.svg#still', text)
+        self.assertIn('assets/activity-mobile.svg"', text)
+        self.assertIn('A&amp;B', svg)
+        self.assertIn('50.0%', svg)
+        desktop, _, expected = activity.snapshot(days, days, stats)
+        self.assertEqual(grid, expected)
+        self.assertEqual(desktop.split('<g class="days">')[1], svg.split('<g class="days">')[1].removesuffix('\n</g>'))
+
+    def test_major_languages_ship_local_vectors_and_new_leaders_get_icons(self):
+        major = ['Java','C','C++','C#','Go','Ruby','PHP','Swift','Dart','R','Lua','Scala',
+                 'HTML','CSS','Shell','PowerShell','SQL','Elixir','Haskell','Objective-C',
+                 'PLpgSQL','Typst','AutoHotkey','Dockerfile','Batchfile','CMake']
+        for name in major:
+            self.assertIn(name, activity.LANGUAGE_ICONS)
+        for name, icon in activity.LANGUAGE_ICONS.items():
+            for el in ET.fromstring('<svg>'+icon+'</svg>').iter():
+                self.assertIn(el.tag, ('svg','g','path','circle','rect','ellipse','polygon'))
+                self.assertTrue(all(not key.startswith('on') and 'href' not in key and 'url(' not in val
+                                    for key,val in el.attrib.items()))
+        shares = activity.language_shares([('Go', 92)] + [(n,1) for n in major[:8]])
+        for compact in (True, False):
+            art = ''.join(activity.language_chart(shares, compact))
+            self.assertIn(activity.LANGUAGE_ICONS['Go'], art)
+            self.assertIn('92.0%', art)
+            self.assertNotIn(activity.LANGUAGE_ICONS['Swift'], art)
+            self.assertIn('Other', art)
+            self.assertNotIn(activity.CODE_ICON, art)

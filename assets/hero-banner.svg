@@ -2,18 +2,9 @@
   <title id="title">Harsh Dayal · Kaos599</title>
   <desc id="desc">Ball Bro, an orange tabby, watches a mouse pointer spiraling into a black hole above amber pixel lettering.</desc>
   <defs>
-    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
-      <path fill="#080609" opacity=".23" d="M0 0h4v1H0z"/>
-      <path fill="#ffe5b5" opacity=".04" d="M0 1h4v1H0z"/>
-    </pattern>
-    <linearGradient id="dither">
-      <stop stop-color="#161616"/><stop offset=".43" stop-color="white"/>
-      <stop offset=".61" stop-color="#fcfcfc"/><stop offset=".84" stop-color="#262626"/>
-      <stop offset="1" stop-color="#bcbcbc"/>
-    </linearGradient>
-    <mask id="screen"><rect width="1200" height="350" fill="url(#dither)"/></mask>
+    <path id="scan" d="M0 0H1200M0 4H1200M0 8H1200M0 12H1200M0 16H1200M0 20H1200M0 24H1200M0 28H1200M0 32H1200M0 36H1200M0 40H1200M0 44H1200M0 48H1200M0 52H1200M0 56H1200M0 60H1200M0 64H1200M0 68H1200M0 72H1200M0 76H1200M0 80H1200M0 84H1200M0 88H1200M0 92H1200M0 96H1200M0 100H1200M0 104H1200M0 108H1200M0 112H1200M0 116H1200M0 120H1200M0 124H1200M0 128H1200M0 132H1200M0 136H1200M0 140H1200M0 144H1200M0 148H1200M0 152H1200M0 156H1200M0 160H1200M0 164H1200M0 168H1200M0 172H1200M0 176H1200M0 180H1200M0 184H1200M0 188H1200M0 192H1200M0 196H1200M0 200H1200M0 204H1200M0 208H1200M0 212H1200M0 216H1200M0 220H1200M0 224H1200M0 228H1200M0 232H1200M0 236H1200M0 240H1200M0 244H1200M0 248H1200M0 252H1200M0 256H1200M0 260H1200M0 264H1200M0 268H1200M0 272H1200M0 276H1200M0 280H1200M0 284H1200M0 288H1200M0 292H1200M0 296H1200M0 300H1200M0 304H1200M0 308H1200M0 312H1200M0 316H1200M0 320H1200M0 324H1200M0 328H1200M0 332H1200M0 336H1200M0 340H1200M0 344H1200M0 348H1200"/>
     <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse">
-      <path d="M0 0h3v3H0zM3 3h3v3H3z" fill="#111014"/>
+      <path fill="#111014" d="M0 0h3v3H0zM3 3h3v3H3z"/>
     </pattern>
     <radialGradient id="aura">
       <stop stop-color="#fff4be"/><stop offset=".33" stop-color="#ff7323"/>
@@ -36,16 +27,10 @@
       <stop offset=".55" stop-color="#090603" stop-opacity="0"/>
       <stop offset="1" stop-color="#040403" stop-opacity=".74"/>
     </radialGradient>
-    <filter id="halo" x="-40%" y="-100%" width="180%" height="300%">
-      <feGaussianBlur stdDeviation="11"/>
-    </filter>
-    <filter id="bloom" x="-20%" y="-50%" width="140%" height="200%">
-      <feGaussianBlur stdDeviation="3"/>
-    </filter>
-    <filter id="noise">
-      <feTurbulence type="fractalNoise" baseFrequency=".68" numOctaves="3" seed="9"/>
-      <feColorMatrix type="saturate" values="0"/>
-    </filter>
+    <radialGradient id="type-light">
+      <stop stop-color="#cd692a" stop-opacity=".19"/>
+      <stop offset="1" stop-color="#cd692a" stop-opacity="0"/>
+    </radialGradient>
     <path id="arc" d="M-370 13C-261-28-170-33-128-65C-47-140 44-149 132-64C180-29 275-22 369 11"/>
     <path id="rim" d="M-348 13C-260 19-243 68-58 73C154 83 234 42 344 12"/>
     <g id="wordmark" fill-rule="evenodd" transform="translate(52 125) scale(4.95 6.45)">
@@ -73,14 +58,18 @@
     <ellipse rx="460" ry="169" fill="url(#aura)" opacity=".58"/>
     <ellipse cy="10" rx="259" ry="225" fill="url(#aura)" opacity=".36"/>
     <g fill="none">
-      <g stroke="#e43114" filter="url(#halo)">
+      <g stroke="#e43114" stroke-opacity=".17">
+        <use href="#arc" stroke-width="62" opacity=".25"/>
+        <use href="#rim" stroke-width="82" opacity=".3"/>
+        <use href="#arc" stroke-width="44" opacity=".55"/>
+        <use href="#rim" stroke-width="60" opacity=".6"/>
         <use href="#arc" stroke-width="33"/>
         <use href="#rim" stroke-width="49"/>
       </g>
       <g stroke="url(#disc)">
-        <use href="#arc" stroke-width="20" filter="url(#bloom)"/>
+        <use href="#arc" stroke-width="20" opacity=".76"/>
         <use href="#arc" stroke-width="10"/>
-        <use href="#rim" stroke-width="33" filter="url(#bloom)"/>
+        <use href="#rim" stroke-width="33" opacity=".78"/>
         <use href="#rim" stroke-width="14"/>
       </g>
       <g stroke="#ff7135">
@@ -112,44 +101,11 @@
       <path d="M-159 8C-111 52 106 52 159 6" stroke="#ffdf8a" stroke-width="0.6" opacity="0.6"/>
       <path d="M-167 9C-116 58 111 58 167 7" stroke="#ff7248" stroke-width="1" opacity="0.6"/>
       <path d="M-274 17C-191 126 183 126 274 16" stroke="#ffb24d" stroke-width="1" opacity="0.25"/>
-      <path d="M-302 19C-211 144 202 144 302 19" stroke="#fd6620" stroke-width="1.4" opacity="0.25"/>
-      <path d="M-291 18C-203 137 194 137 291 18" stroke="#ffb24d" stroke-width="2" opacity="0.25"/>
-      <path d="M-214 12C-149 88 143 88 214 11" stroke="#ffdf8a" stroke-width="0.6" opacity="0.15"/>
-      <path d="M-220 13C-154 91 147 91 220 12" stroke="#fffce9" stroke-width="1.4" opacity="0.15"/>
-      <path d="M-319 20C-223 155 213 155 319 20" stroke="#fd6620" stroke-width="1" opacity="0.25"/>
-      <path d="M-238 14C-166 103 159 103 238 13" stroke="#ff7248" stroke-width="2" opacity="0.4"/>
-      <path d="M-319 20C-223 155 213 155 319 20" stroke="#fd6620" stroke-width="1" opacity="0.25"/>
-      <path d="M-204 12C-142 82 136 82 204 10" stroke="#ffdf8a" stroke-width="0.6" opacity="0.6"/>
-      <path d="M-160 8C-112 53 107 53 160 6" stroke="#ffbe54" stroke-width="1" opacity="0.6"/>
-      <path d="M-301 19C-210 143 201 143 301 19" stroke="#fd6620" stroke-width="1.4" opacity="0.6"/>
-      <path d="M-306 19C-214 146 205 146 306 19" stroke="#ffb24d" stroke-width="1" opacity="0.4"/>
-      <path d="M-194 11C-135 75 129 75 194 9" stroke="#ffdf8a" stroke-width="1.4" opacity="0.15"/>
-      <path d="M-321 21C-224 156 215 156 321 21" stroke="#ffb24d" stroke-width="2" opacity="0.4"/>
-      <path d="M-302 19C-211 144 202 144 302 19" stroke="#fe260b" stroke-width="0.6" opacity="0.4"/>
-      <path d="M-269 17C-188 123 180 123 269 16" stroke="#fd6620" stroke-width="0.6" opacity="0.25"/>
-      <path d="M-255 16C-178 114 170 114 255 15" stroke="#ff7248" stroke-width="1.4" opacity="0.4"/>
-      <path d="M-194 11C-135 75 129 75 194 9" stroke="#ffdf8a" stroke-width="1" opacity="0.25"/>
-      <path d="M-201 11C-140 79 134 79 201 10" stroke="#fffce9" stroke-width="0.6" opacity="0.6"/>
-      <path d="M-213 12C-149 87 142 87 213 11" stroke="#ffdf8a" stroke-width="1" opacity="0.4"/>
-      <path d="M-319 20C-223 155 213 155 319 20" stroke="#ffb24d" stroke-width="1" opacity="0.15"/>
-      <path d="M-275 17C-192 127 184 127 275 16" stroke="#fd6620" stroke-width="2" opacity="0.15"/>
-      <path d="M-267 16C-186 122 178 122 267 16" stroke="#fe260b" stroke-width="0.6" opacity="0.4"/>
-      <path d="M-243 15C-170 106 162 106 243 14" stroke="#ffdf8a" stroke-width="2" opacity="0.4"/>
-      <path d="M-192 11C-134 74 128 74 192 9" stroke="#fffce9" stroke-width="1.4" opacity="0.15"/>
-      <path d="M-275 17C-192 127 184 127 275 16" stroke="#fe260b" stroke-width="1" opacity="0.6"/>
-      <path d="M-194 11C-135 75 129 75 194 9" stroke="#fffce9" stroke-width="0.6" opacity="0.4"/>
-      <path d="M-275 17C-192 127 184 127 275 16" stroke="#fe260b" stroke-width="1" opacity="0.15"/>
-      <path d="M-270 17C-189 124 180 124 270 16" stroke="#ffb24d" stroke-width="1.4" opacity="0.15"/>
-      <path d="M-201 11C-140 79 134 79 201 10" stroke="#ffbe54" stroke-width="2" opacity="0.15"/>
-      <path d="M-291 18C-203 137 194 137 291 18" stroke="#fe260b" stroke-width="1.4" opacity="0.4"/>
     </g>
-    <path d="M-351 28Q-11 192 322 15Q-14 211-351 28" fill="#a93513" filter="url(#bloom)" opacity=".55"/>
+    <path d="M-351 28Q-11 192 322 15Q-14 211-351 28" fill="#a93513" opacity=".23"/>
   </g>
   <rect width="1200" height="350" fill="url(#shade)"/>
-  <g mask="url(#screen)">
-    <rect width="1200" height="350" fill="url(#dots)" opacity=".94"/>
-  </g>
-  <rect width="1200" height="350" filter="url(#noise)" opacity=".115"/>
+  <path d="M515 163Q695 165 812 51Q953 -42 1097 35L1200 60V238Q928 390 605 245Z" fill="url(#dots)" opacity=".66"/>
   <rect width="1200" height="350" fill="url(#glass)"/>
 
   <g id="still">
@@ -172,7 +128,7 @@
     </g>
     <text x="51" y="280" fill="#ede5d0">AI ENGINEER / KAOS599</text>
   </g>
-  <use href="#wordmark" fill="#ff8547" filter="url(#halo)" opacity=".36"/>
+  <ellipse cx="380" cy="170" rx="445" ry="90" fill="url(#type-light)"/>
   <use href="#wordmark" x="-2" y="1" fill="#ca492c"/>
   <use href="#wordmark" x="2" y="-1" fill="#7398a4"/>
   <use href="#wordmark" fill="#ffd095"/>
@@ -264,5 +220,6 @@
   </g>
   <g class="puzzle" opacity="0"><path transform="translate(302 25) scale(4)" fill="#ffca73" d="M1 0H5V1H6V4H5V5H4V6H2V4H3V3H4V2H2V3H0V1H1ZM2 7H4V9H2Z"/></g>
   </g>
-  <rect width="1200" height="350" fill="url(#scan)"/>
+  <use href="#scan" y=".5" stroke="#080609" stroke-opacity=".23"/>
+  <use href="#scan" y="1.5" stroke="#ffe5b5" stroke-opacity=".04"/>
 </svg>

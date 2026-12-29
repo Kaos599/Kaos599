@@ -231,24 +231,31 @@ def percentage(share):
     return f'{share:.1%}' if share >= .001 else '<0.1%'
 
 
-def language_chart(shares):
-    """Render the ranked language bar and legend."""
+# Only the visible ranks are embedded. See Devicon-LICENSE.txt for third-party glyphs.
+LANGUAGE_ICONS = json.loads(Path(__file__).with_name('language-icons.json').read_text())
+CODE_ICON = '<path d="M8 4 0 12l8 8 2-2-6-6 6-6zm8 0-2 2 6 6-6 6 2 2 8-8Z"/>'
+
+
+def language_chart(shares, compact=False):
+    """Keep the bar, names, glyphs and percentages in the same rank order."""
     palette = ['#ffc579', '#94d3c8', '#ed8957', '#c1a7ef', '#d8dc82', '#7fb2eb', '#f6a7b3', '#ab9990']
-    start = 0
+    start, top, span = (22, 467, 468) if compact else (350, 397, 634)
     for i, (name, share) in enumerate(shares):
         color = palette[i]
-        width = 634 * share
-        yield f'<rect x="{350+start:.2f}" y="397" width="{width:.2f}" height="20" fill="{color}"/>'
+        width = span * share
+        yield f'<rect x="{start:.2f}" y="{top}" width="{width:.2f}" height="20" fill="{color}"/>'
         start += width
-        x, y = 350 + 334*(i//4), 456 + 35*(i%4)
+        x, y = (22, 534 + 46*i) if compact else (350 + 334*(i//4), 456 + 35*(i%4))
+        icon = LANGUAGE_ICONS.get(name, CODE_ICON)
+        scale, pad, end = (1.35, 47, 468) if compact else (1, 31, 300)
+        yield f'<g transform="translate({x} {y-17*scale:g}) scale({scale})" fill="{color}" aria-hidden="true">{icon}</g>'
         label = escape(name if len(name) <= 16 else name[:15]+'…')
         percent = escape(percentage(share))
-        yield f'<rect x="{x}" y="{y-14}" width="13" height="13" fill="{color}"/>'
-        yield f'<text x="{x+23}" y="{y}">{label}</text>'
-        yield f'<text x="{x+300}" y="{y}" fill="{color}" text-anchor="end">{percent}</text>'
+        yield f'<text x="{x+pad}" y="{y}">{label}</text>'
+        yield f'<text x="{x+end}" y="{y}" fill="{color}" text-anchor="end">{percent}</text>'
 
 
-def snapshot(days, history, stats):
+def snapshot(days, history, stats, compact=False):
     """Build the visual, its text equivalent and the playable grid from the same days."""
     first, last = days[0][0], days[-1][0]
     total = sum(n for _, n in days)
@@ -263,29 +270,39 @@ def snapshot(days, history, stats):
     account = (f'{stats.stars:,} stars and {stats.forks:,} forks across {stats.repos} public repositories. '
                f'I’ve opened {stats.prs:,} public pull requests and {stats.issues:,} public issues.')
     parts = [f'<desc id="desc">{summary} {account}</desc>']
-    for x, value in zip((30, 324, 548, 790), (total, week_total, current, best)):
-        parts.append(f'<text x="{x}" y="83" class="score">{value:,}</text>')
-    for y, value in zip((408, 483, 558), (stats.repos, stats.stars, stats.forks)):
-        parts.append(f'<text x="272" y="{y}" class="count" text-anchor="end">{value:,}</text>')
-    for i, (label, color) in enumerate(zip((0, *RANGES), COLORS)):
-        x = 30 + 95*i
-        parts.append(f'<rect x="{x}" y="305" width="14" height="14" fill="{color}"/>')
-        parts.append(f'<text x="{x+21}" y="319">{label}{"+" if label else ""}</text>')
+    scores = [(22, 82), (277, 82), (22, 172), (277, 172)] if compact else [(30, 83), (324, 83), (548, 83), (790, 83)]
+    for (x, y), value in zip(scores, (total, week_total, current, best)):
+        parts.append(f'<text x="{x}" y="{y}" class="score">{value:,}</text>')
+    counts = [(91, 386), (256, 386), (421, 386)] if compact else [(272, 408), (272, 483), (272, 558)]
+    anchor = 'middle' if compact else 'end'
+    for (x, y), value in zip(counts, (stats.repos, stats.stars, stats.forks)):
+        parts.append(f'<text x="{x}" y="{y}" class="count" text-anchor="{anchor}">{value:,}</text>')
+    for i, color in enumerate(COLORS):
+        label = (0, *RANGES)[i]
+        x, y = (22 + 77*i, 308) if compact else (30 + 95*i, 319)
+        parts.append(f'<rect x="{x}" y="{y-14}" width="14" height="14" fill="{color}"/>')
+        parts.append(f'<text x="{x+19}" y="{y}">{label}{"+" if label else ""}</text>')
     cells = []
     for i, (day, count) in enumerate(days, offset):
         grid[i] = count
         week, row = divmod(i, 7)
         x = 31 + 18*week
-        if day.day == 1 and week <= 50:
+        if not compact and day.day == 1 and week <= 50:
             parts.append(f'<text x="{x}" y="280">{day:%b}</text>')
         color = COLORS[bisect_right(RANGES, count)]
         cells.append(f'<rect x="{x}" y="{135+18*row}" width="15" height="15" fill="{color}"/>')
-    parts.extend(language_chart(shares))
+    parts.extend(language_chart(shares, compact))
+    if compact:
+        parts.append('<g transform="translate(7 134) scale(.49)">')
     parts.extend(['<g class="days">', *cells, '</g>', snake_trace(offset, len(days))])
+    if compact:
+        parts.append('</g>')
     legend = ', '.join(f'{name} {percentage(share)}' for name, share in shares)
     alt = escape(f'{summary} {account} Languages by bytes, excluding forks. {legend}.')
     text = (
-        '[<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/activity.svg#still">'
+        '[<picture><source media="(max-width: 700px) and (prefers-reduced-motion: reduce)" srcset="assets/activity-mobile.svg#still">'
+        '<source media="(max-width: 700px)" srcset="assets/activity-mobile.svg">'
+        '<source media="(prefers-reduced-motion: reduce)" srcset="assets/activity.svg#still">'
         f'<img src="assets/activity.svg" alt="{alt}" width="100%"></picture>]'
         '(https://github.com/Kaos599?tab=overview)\n\n'
         f'**{total:,} contributions** · {first:%d %b %Y} – {last:%d %b %Y} · **{week_total:,}** this week'
@@ -294,7 +311,7 @@ def snapshot(days, history, stats):
 
 
 def refresh(root, calendar, pages, past, today):
-    """Check all inputs and markers before changing any of the three files."""
+    """Check all inputs and markers before updating either layout, the README or the game."""
     days, _ = parse_calendar(calendar)
     if days[-1][0] not in (today, today - timedelta(days=1)):
         raise ValueError('Stale calendar')
@@ -302,8 +319,14 @@ def refresh(root, calendar, pages, past, today):
     joined = date.fromisoformat(pages[0]['data']['user']['createdAt'][:10]).year
     history = combine(days, [parse_calendar(page)[0] for page in past], joined)
     svg, md, grid = snapshot(days, history, stats)
+    mobile, _, _ = snapshot(days, history, stats, compact=True)
     game = '<script>const grid = ' + json.dumps(grid) + ';</script>'
-    updates = {root/'assets/activity.svg': svg, root/'README.md': md, root/'snake.html': game}
+    updates = {
+        root/'assets/activity.svg': svg,
+        root/'assets/activity-mobile.svg': mobile,
+        root/'README.md': md,
+        root/'snake.html': game,
+    }
     rendered = {path: replace_block(path.read_text(), body) for path, body in updates.items()}
     for path, content in rendered.items():
         path.write_text(content)
