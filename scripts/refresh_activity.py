@@ -7,7 +7,7 @@ Run python3 -B -m unittest discover -s scripts to check generation offline.
 import json
 import re
 import subprocess
-import zlib
+import sys
 from bisect import bisect_right
 from collections import Counter
 from datetime import date, datetime, timedelta, timezone
@@ -311,9 +311,19 @@ def snapshot(days, history, stats, compact=False):
     return '\n'.join(parts), text, grid
 
 
-def chart_url(name, svg):
-    """Give changed artwork a fresh URL while keeping unchanged images cacheable."""
-    return f'assets/{name}.svg?v={zlib.crc32(svg.encode()):08x}'
+def pin_charts(root, revision):
+    """Use immutable URLs so both layouts always match the visible totals."""
+    if not re.fullmatch('[0-9a-f]{40}', revision):
+        raise ValueError('Expected a full Git commit ID')
+    readme = root/'README.md'
+    text = readme.read_text()
+    for name in ('activity', 'activity-mobile'):
+        path = f'assets/{name}.svg'
+        if text.count(f'"{path}"') != 1 or text.count(f'"{path}#still"') != 1:
+            raise ValueError('Refresh the chart references before pinning them')
+        url = f'https://raw.githubusercontent.com/Kaos599/Kaos599/{revision}/{path}'
+        text = text.replace(f'"{path}', f'"{url}')
+    readme.write_text(text)
 
 
 def refresh(root, calendar, pages, past, today):
@@ -331,13 +341,9 @@ def refresh(root, calendar, pages, past, today):
         root/'assets/activity.svg': svg,
         root/'assets/activity-mobile.svg': mobile,
         root/'snake.html': game,
+        root/'README.md': md,
     }
     rendered = {path: replace_block(path.read_text(), body) for path, body in updates.items()}
-    for name in ('activity', 'activity-mobile'):
-        relative = f'assets/{name}.svg'
-        md = md.replace(relative, chart_url(name, rendered[root/relative]))
-    readme = root/'README.md'
-    rendered[readme] = replace_block(readme.read_text(), md)
     for path, content in rendered.items():
         path.write_text(content)
 
@@ -352,6 +358,11 @@ def fetch_calendar(year=None):
 
 
 if __name__ == '__main__':
+    if len(sys.argv) == 3 and sys.argv[1] == '--pin':
+        pin_charts(ROOT, sys.argv[2])
+        sys.exit(0)
+    if len(sys.argv) != 1:
+        sys.exit('Usage: refresh_activity.py [--pin COMMIT]')
     pages = json.loads(subprocess.check_output(
         ['gh', 'api', 'graphql', '--paginate', '--slurp', '-f', 'query='+QUERY], timeout=90))
     calendar = fetch_calendar()
