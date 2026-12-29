@@ -73,7 +73,7 @@ I wrote a numerical methods visualizer to study for a final. This was technicall
 ## GitHub activity
 
 <!-- activity -->
-[<picture><source media="(max-width: 700px) and (prefers-reduced-motion: reduce)" srcset="assets/activity-mobile.svg?v=d7389fe8#still"><source media="(max-width: 700px)" srcset="assets/activity-mobile.svg?v=d7389fe8"><source media="(prefers-reduced-motion: reduce)" srcset="assets/activity.svg?v=5f17951e#still"><img src="assets/activity.svg?v=5f17951e" alt="8,764 contributions from 28 Dec 2025 to 29 Dec 2026. 284 this week. Current streak of 105 weeks. Longest streak of 105 weeks. 2,058 stars and 125 forks across 70 public repositories. I’ve opened 1,275 public pull requests and 80 public issues. Languages by bytes, excluding forks. TypeScript 35.0%, Kotlin 19.5%, Rust 17.3%, Python 12.7%, TLA 7.4%, Jupyter Notebook 4.8%, JavaScript 1.5%, Other 1.8%." width="100%"></picture>](https://github.com/Kaos599?tab=overview)
+[<picture><source media="(max-width: 700px) and (prefers-reduced-motion: reduce)" srcset="assets/activity-mobile.svg?v=f246ea1d#still"><source media="(max-width: 700px)" srcset="assets/activity-mobile.svg?v=f246ea1d"><source media="(prefers-reduced-motion: reduce)" srcset="assets/activity.svg?v=b127bee8#still"><img src="assets/activity.svg?v=b127bee8" alt="8,764 contributions from 28 Dec 2025 to 29 Dec 2026. 284 this week. Current streak of 105 weeks. Longest streak of 105 weeks. 2,058 stars and 125 forks across 70 public repositories. I’ve opened 1,275 public pull requests and 80 public issues. Languages by bytes, excluding forks. TypeScript 35.0%, Kotlin 19.5%, Rust 17.3%, Python 12.7%, TLA 7.4%, Jupyter Notebook 4.8%, JavaScript 1.5%, Other 1.8%." width="100%"></picture>](https://github.com/Kaos599?tab=overview)
 
 **8,764 contributions** · 28 Dec 2025 – 29 Dec 2026 · **284** this week
 <!-- /activity -->
@@ -93,4 +93,4 @@ Closed as working as designed. Reopened by walking across the keyboard.
 
 </details>
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/night-shift.svg?v=07c0a58c#still"><img src="assets/night-shift.svg?v=07c0a58c" alt="Ball Bro wakes beside the CRT, eats the mouse pointer, then goes back to sleep." width="100%"></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/night-shift.svg?v=a6fb40a0#still"><img src="assets/night-shift.svg?v=a6fb40a0" alt="Ball Bro wakes beside the CRT, eats the mouse pointer, then goes back to sleep." width="100%"></picture>

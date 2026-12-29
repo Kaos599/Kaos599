@@ -20,7 +20,7 @@
       .near, .far { animation: trot .64s steps(3) infinite }
       .far { animation-delay: -.32s }
       .tail { transform-origin: 11px 10px; animation: wag 1.28s ease-in-out infinite }
-      .look { transform-origin: 27px 8px; animation: peek 4.48s steps(1) infinite }
+      .look { transform-origin: 27px 9px; animation: peek 4.48s steps(1) infinite }
       @keyframes walk {
         0%,100% { transform:translateX(-86px) }
         46% { transform:translateX(890px) }
@@ -550,16 +550,20 @@
           <path fill="#ffb657" d="M9 9h1V7h3V6h12v2h4v6h-3v2H10v-2H9Z"/>
           <path fill="#bc542b" d="M13 6h2v4h-2zm4 0h2v5h-2zm4 0h2v3h-2zM9 12h3v2H9Z"/>
           <path fill="#ffe7b4" d="M15 13h7v-2h5v4H15Z"/>
-          <path fill="#ffae52" d="M21 1h2v1h2v2h5V2h2V1h2v7h1v3h-2v2H23v-1h-2v-2h-1V7h1Z"/>
-          <path fill="#c96232" d="M22 3h1v1h1v1h-2zm10 0h1v2h-2V4h1zM26 4h1v2h-1zm2 0h1v2h-1z"/>
-          <path class="look" fill="#251716" d="M24 7h2v2h-2zm7 0h2v2h-2z"/>
-          <path fill="#ffedca" d="M25 10h8v2h-1v1h-7Z"/>
-          <path fill="#532a28" d="M28 9h2v1h-2zM27 11h1v1h-1zm3 0h1v1h-1Z"/>
-          <path class="whiskers" fill="#ffe5b3" d="M18 9h5v1h-5zm1 2h4v1h-4zm14-2h4v1h-4zm0 2h3v1h-3Z"/>
+          <path fill="#ffb657" d="M20 2h3v1h2v1h5V3h2V2h3v5h1v5h-1v1h-2v1H22v-1h-2v-1h-1V7h1Z"/>
+          <path fill="#ff9184" d="M21 3h1v1h1v1h-2zm12 0h1v2h-2V4h1Z"/>
+          <path fill="#c95c2e" d="M24 4h2v2h-2zm3 0h1v3h-1zm2 0h2v2h-2Z"/>
+          <path fill="#ffefc9" d="M21 11h5v-1h3v1h5v2h-2v1h-9v-1h-2Z"/>
+          <path class="cheeks" fill="#ff8374" d="M20 10h3v2h-3zm12 0h3v2h-3Z"/>
+          <g class="look">
+            <path fill="#311b1a" d="M23 7h3v4h-3v-1h-1V8h1zm7 0h3v1h1v2h-1v1h-3Z"/>
+            <path fill="#fff9df" d="M23 7h2v2h-2zm7 0h2v2h-2Z"/>
+          </g>
+          <path fill="#622d26" d="M27 10h2v2h-2zm-1 2h1v1h-1zm3 0h1v1h-1Z"/>
         </g>
         <g class="near">
           <path fill="#ffa752" d="M10 13h3v4h-3zm11 0h3v4h-3z"/>
-          <path fill="#ffedca" d="M10 16h5v2h-5zm11 0h5v2h-5z"/>
+          <path fill="#ffedca" d="M10 16h4v1h1v1h-5zm11 0h4v1h1v1h-5z"/>
         </g>
       </g>
     </g>
