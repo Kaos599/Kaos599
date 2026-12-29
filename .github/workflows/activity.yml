@@ -1,0 +1,50 @@
+name: Refresh profile activity
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/activity.yml
+      - scripts/refresh_activity.py
+  workflow_dispatch:
+
+concurrency:
+  group: refresh-profile-activity
+
+jobs:
+  refresh:
+    if: github.repository == 'Kaos599/Kaos599' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Test the calendar parser and renderer
+        run: python3 -B -m unittest discover -s scripts
+
+      - name: Refresh the calendar and totals
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -B scripts/refresh_activity.py || {
+            sleep 20
+            python3 -B scripts/refresh_activity.py
+          }
+
+      - name: Commit changed activity only
+        run: |
+          git add -- README.md assets/activity.svg snake.html
+          if git diff --cached --quiet; then
+            echo "Profile activity is already current."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "docs(profile): refresh GitHub activity"
+          git push origin HEAD:main

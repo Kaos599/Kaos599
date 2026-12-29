@@ -1,10 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="105" height="28" role="img" aria-label="Portfolio">
-  <title>Portfolio</title>
-  <rect width="105" height="28" rx="14" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
-  <g transform="translate(9 6) scale(0.6667)" fill="none" stroke="#ec4899" stroke-width="2.4">
-    <circle cx="12" cy="12" r="9"/>
-    <ellipse cx="12" cy="12" rx="4.2" ry="9"/>
-    <line x1="3" y1="12" x2="21" y2="12"/>
-  </g>
-  <text x="63.5" y="18" text-anchor="middle" font-family="-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#e6edf3">Portfolio</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="102" height="44" viewBox="0 0 102 44" role="img" aria-labelledby="title">
+  <title id="title">Portfolio</title>
+  <path d="M1 6h5V2h90v4h5v32h-5v4H6v-4H1Z" fill="#17171a" stroke="#936539" stroke-width="1.5"/>
+  <g color="#ffc176" fill="currentColor" transform="translate(6 14) scale(.66)"><path d="M1 3H23V18H1zM8 21h8M12 18v3" fill="none" stroke="currentColor" stroke-width="2"/>
+    <path d="M5 7l4 4-4 4m6-1h6" fill="none" stroke="currentColor" stroke-width="2"/></g>
+  <text x="26" y="27" fill="#fff2d9" font-family="Menlo,Consolas,monospace" font-size="13" font-weight="bold">Portfolio</text>
 </svg>

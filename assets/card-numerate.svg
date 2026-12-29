@@ -1,37 +1,20 @@
-<svg fill="none" viewBox="0 0 800 160" width="800" height="160" xmlns="http://www.w3.org/2000/svg">
-  <style>
-    @keyframes card-glow {
-      0%, 100% { opacity: 0.05; }
-      50% { opacity: 0.12; }
-    }
-  </style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 96" width="144" height="96" role="img" aria-labelledby="title desc">
+  <title id="title">Numerate</title>
+  <desc id="desc">A wireframe plot of a Gaussian function.</desc>
   <defs>
+    <pattern id="dither" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path fill="#0c0d10" d="M0 0h3v3H0zM3 3h3v3H3z"/>
+    </pattern>
     <radialGradient id="glow">
-      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.1"/>
-      <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
+      <stop stop-color="#865337"/><stop offset="1" stop-color="#19191b"/>
     </radialGradient>
   </defs>
-  <!-- Background -->
-  <rect width="800" height="160" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
-  <!-- Left accent bar -->
-  <rect x="0" y="0" width="3" height="160" rx="1.5" fill="#a855f7"/>
-  <!-- Title -->
-  <text x="24" y="32" font-size="18" font-weight="bold" font-family="'Courier New', monospace">
-    <tspan fill="#58a6ff">Numerate </tspan><tspan fill="#ec4899">::</tspan><tspan fill="#58a6ff"> Applied Numerical Methods</tspan>
-  </text>
-  <!-- Badge -->
-  <rect x="24" y="42" width="128" height="22" rx="4" fill="#1a1528" stroke="#d2a8ff" stroke-width="1"/>
-  <text x="88" y="57" text-anchor="middle" font-size="11" fill="#d2a8ff" font-family="'Courier New', monospace">NUMERICAL ANALYSIS</text>
-  <!-- Description -->
-  <text x="24" y="82" font-size="11" fill="#8b949e" font-family="'Courier New', monospace">Applied numerical methods from engineering undergrad</text>
-  <text x="24" y="98" font-size="11" fill="#8b949e" font-family="'Courier New', monospace">curricula — implemented in Python, no black boxes.</text>
-  <!-- Tags -->
-  <rect x="24" y="112" width="62" height="22" rx="11" fill="none" stroke="#ec4899" stroke-opacity="0.4"/>
-  <text x="55" y="127" text-anchor="middle" font-size="10" fill="#ec4899" font-family="'Courier New', monospace">Python</text>
-  <rect x="94" y="112" width="56" height="22" rx="11" fill="none" stroke="#ec4899" stroke-opacity="0.4"/>
-  <text x="122" y="127" text-anchor="middle" font-size="10" fill="#ec4899" font-family="'Courier New', monospace">NumPy</text>
-  <rect x="158" y="112" width="56" height="22" rx="11" fill="none" stroke="#ec4899" stroke-opacity="0.4"/>
-  <text x="186" y="127" text-anchor="middle" font-size="10" fill="#ec4899" font-family="'Courier New', monospace">SciPy</text>
-  <!-- Ambient glow -->
-  <circle cx="750" cy="130" r="80" fill="url(#glow)" style="animation: card-glow 4s ease-in-out infinite"/>
+  <rect width="144" height="96" fill="url(#glow)"/>
+  <rect width="144" height="96" fill="url(#dither)"/>
+  <path d="M8 19V8h11m106 80h11V77" stroke="#ba9162" stroke-width="2" fill="none"/>
+  <g shape-rendering="crispEdges">
+    <g stroke="#ffd492" fill="#18191c"><path d="M72 7v79M17 58h110" stroke-width="1.4" stroke-dasharray="3 3"/>
+    <path d="M72 35 77.2 37 72 39 66.8 37ZM77.2 37 82.4 39 77.2 41 72 39ZM82.4 39 87.6 41 82.4 42 77.2 41ZM87.6 41 92.8 44 87.6 43 82.4 42ZM92.8 44 98 46 92.8 45 87.6 43ZM98 46 103.2 48 98 48 92.8 45ZM103.2 48 108.4 51 103.2 52 98 48ZM108.4 51 113.6 54 108.4 55 103.2 52ZM113.6 54 118.8 56 113.6 59 108.4 55ZM118.8 56 124 59 118.8 61 113.6 59ZM66.8 37 72 39 66.8 41 61.6 39ZM72 39 77.2 41 72 41 66.8 41ZM77.2 41 82.4 42 77.2 40 72 41ZM82.4 42 87.6 43 82.4 39 77.2 40ZM87.6 43 92.8 45 87.6 40 82.4 39ZM92.8 45 98 48 92.8 44 87.6 40ZM98 48 103.2 52 98 50 92.8 44ZM103.2 52 108.4 55 103.2 56 98 50ZM108.4 55 113.6 59 108.4 60 103.2 56ZM113.6 59 118.8 61 113.6 63 108.4 60ZM61.6 39 66.8 41 61.6 42 56.4 41ZM66.8 41 72 41 66.8 40 61.6 42ZM72 41 77.2 40 72 36 66.8 40ZM77.2 40 82.4 39 77.2 31 72 36ZM82.4 39 87.6 40 82.4 31 77.2 31ZM87.6 40 92.8 44 87.6 36 82.4 31ZM92.8 44 98 50 92.8 46 87.6 36ZM98 50 103.2 56 98 55 92.8 46ZM103.2 56 108.4 60 103.2 61 98 55ZM108.4 60 113.6 63 108.4 65 103.2 61ZM56.4 41 61.6 42 56.4 43 51.2 44ZM61.6 42 66.8 40 61.6 39 56.4 43ZM66.8 40 72 36 66.8 31 61.6 39ZM72 36 77.2 31 72 23 66.8 31ZM77.2 31 82.4 31 77.2 21 72 23ZM82.4 31 87.6 36 82.4 28 77.2 21ZM87.6 36 92.8 46 87.6 41 82.4 28ZM92.8 46 98 55 92.8 54 87.6 41ZM98 55 103.2 61 98 62 92.8 54ZM103.2 61 108.4 65 103.2 68 98 62ZM51.2 44 56.4 43 51.2 45 46 46ZM56.4 43 61.6 39 56.4 40 51.2 45ZM61.6 39 66.8 31 61.6 31 56.4 40ZM66.8 31 72 23 66.8 21 61.6 31ZM72 23 77.2 21 72 18 66.8 21ZM77.2 21 82.4 28 77.2 26 72 18ZM82.4 28 87.6 41 82.4 40 77.2 26ZM87.6 41 92.8 54 87.6 55 82.4 40ZM92.8 54 98 62 92.8 64 87.6 55ZM98 62 103.2 68 98 70 92.8 64ZM46 46 51.2 45 46 48 40.8 48ZM51.2 45 56.4 40 51.2 44 46 48ZM56.4 40 61.6 31 56.4 36 51.2 44ZM61.6 31 66.8 21 61.6 28 56.4 36ZM66.8 21 72 18 66.8 26 61.6 28ZM72 18 77.2 26 72 33 66.8 26ZM77.2 26 82.4 40 77.2 46 72 33ZM82.4 40 87.6 55 82.4 58 77.2 46ZM87.6 55 92.8 64 87.6 67 82.4 58ZM92.8 64 98 70 92.8 72 87.6 67ZM40.8 48 46 48 40.8 52 35.6 51ZM46 48 51.2 44 46 50 40.8 52ZM51.2 44 56.4 36 51.2 46 46 50ZM56.4 36 61.6 28 56.4 41 51.2 46ZM61.6 28 66.8 26 61.6 40 56.4 41ZM66.8 26 72 33 66.8 46 61.6 40ZM72 33 77.2 46 72 55 66.8 46ZM77.2 46 82.4 58 77.2 64 72 55ZM82.4 58 87.6 67 82.4 71 77.2 64ZM87.6 67 92.8 72 87.6 75 82.4 71ZM35.6 51 40.8 52 35.6 55 30.4 54ZM40.8 52 46 50 40.8 56 35.6 55ZM46 50 51.2 46 46 55 40.8 56ZM51.2 46 56.4 41 51.2 54 46 55ZM56.4 41 61.6 40 56.4 55 51.2 54ZM61.6 40 66.8 46 61.6 58 56.4 55ZM66.8 46 72 55 66.8 64 61.6 58ZM72 55 77.2 64 72 70 66.8 64ZM77.2 64 82.4 71 77.2 75 72 70ZM82.4 71 87.6 75 82.4 78 77.2 75ZM30.4 54 35.6 55 30.4 59 25.2 56ZM35.6 55 40.8 56 35.6 60 30.4 59ZM40.8 56 46 55 40.8 61 35.6 60ZM46 55 51.2 54 46 62 40.8 61ZM51.2 54 56.4 55 51.2 64 46 62ZM56.4 55 61.6 58 56.4 67 51.2 64ZM61.6 58 66.8 64 61.6 71 56.4 67ZM66.8 64 72 70 66.8 75 61.6 71ZM72 70 77.2 75 72 78 66.8 75ZM77.2 75 82.4 78 77.2 80 72 78ZM25.2 56 30.4 59 25.2 61 20 59ZM30.4 59 35.6 60 30.4 63 25.2 61ZM35.6 60 40.8 61 35.6 65 30.4 63ZM40.8 61 46 62 40.8 68 35.6 65ZM46 62 51.2 64 46 70 40.8 68ZM51.2 64 56.4 67 51.2 72 46 70ZM56.4 67 61.6 71 56.4 75 51.2 72ZM61.6 71 66.8 75 61.6 78 56.4 75ZM66.8 75 72 78 66.8 80 61.6 78ZM72 78 77.2 80 72 83 66.8 80Z" stroke-width="1.9"/>
+    </g>
+  </g>
 </svg>

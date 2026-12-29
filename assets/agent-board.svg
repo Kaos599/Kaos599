@@ -1,0 +1,1157 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="652" viewBox="0 0 1200 652" role="img" aria-labelledby="title desc" font-family="Menlo,Consolas,'Courier New',monospace">
+<title id="title">Inside an AI agent</title>
+<desc id="desc">An isometric circuit board. Memory and context supply the agent. Tools return observations and evals check traces against reference answers. A Cat Inside sticker sits in the corner.</desc>
+<defs>
+<pattern id="bg" width="20" height="20" patternUnits="userSpaceOnUse">
+<circle cx="1" cy="1" r="1" fill="#2c3a42"/>
+</pattern>
+<pattern id="etch" width="4" height="4" patternUnits="userSpaceOnUse">
+<path d="M0 0h2v2H0zM2 2h2v2H2z" fill="#423324"/>
+</pattern>
+<linearGradient id="pcb" x2=".7" y2=".9">
+<stop stop-color="#203943"/>
+<stop offset="1" stop-color="#0c222b"/>
+</linearGradient>
+<linearGradient id="die" x2="0.25" y2="1">
+<stop stop-color="#2e3b4b"/>
+<stop offset="1" stop-color="#0c1017"/>
+</linearGradient>
+
+<radialGradient id="lamp">
+<stop stop-color="#ffedab"/>
+<stop offset=".3" stop-color="#ffaf55"/>
+<stop offset="1" stop-color="#ff851b" stop-opacity="0"/>
+</radialGradient>
+<g id="lampbit">
+<circle cx="0" cy="0" r="10" fill="url(#lamp)"/>
+<rect x="-3" y="-3" width="6" height="6" fill="#ffedad"/>
+</g>
+<g id="via">
+<circle cx="0" cy="0" r="5" fill="#0d161e" stroke="#daa463" stroke-width="2.2"/>
+</g>
+<g id="bolt">
+<circle cx="0" cy="0" r="16" fill="#141c21" stroke="#89a7ac" stroke-width="2"/>
+<circle cx="0" cy="0" r="12" fill="#9ba8a7"/>
+<path d="M-8 0H8M0-8V8" fill="none" stroke="#0a0e13" stroke-width="3" />
+</g>
+<g id="pins0">
+<rect x="-31" y="35" width="5" height="16" fill="#956548"/>
+<rect x="-31" y="33" width="4" height="15" fill="#fed693"/>
+<rect x="-31" y="41" width="4" height="3" fill="#fff2c8"/>
+</g>
+<g id="pins1">
+<rect x="-19" y="35" width="5" height="16" fill="#956548"/>
+<rect x="-19" y="33" width="4" height="15" fill="#fed693"/>
+<rect x="-19" y="41" width="4" height="3" fill="#fff2c8"/>
+</g>
+<g id="pins2">
+<rect x="-7" y="35" width="5" height="16" fill="#956548"/>
+<rect x="-7" y="33" width="4" height="15" fill="#fed693"/>
+<rect x="-7" y="41" width="4" height="3" fill="#fff2c8"/>
+</g>
+<g id="pins3">
+<rect x="5" y="35" width="5" height="16" fill="#956548"/>
+<rect x="5" y="33" width="4" height="15" fill="#fed693"/>
+<rect x="5" y="41" width="4" height="3" fill="#fff2c8"/>
+</g>
+<g id="pins4">
+<rect x="17" y="35" width="5" height="16" fill="#956548"/>
+<rect x="17" y="33" width="4" height="15" fill="#fed693"/>
+<rect x="17" y="41" width="4" height="3" fill="#fff2c8"/>
+</g>
+<g id="pins5">
+<rect x="29" y="35" width="5" height="16" fill="#956548"/>
+<rect x="29" y="33" width="4" height="15" fill="#fed693"/>
+<rect x="29" y="41" width="4" height="3" fill="#fff2c8"/>
+</g>
+<g id="pins6">
+<rect x="-64" y="68" width="5" height="16" fill="#956548"/>
+<rect x="-64" y="66" width="4" height="15" fill="#fed693"/>
+<rect x="-64" y="74" width="4" height="3" fill="#fff2c8"/>
+</g>
+<g id="pins7">
+<rect x="-55" y="68" width="5" height="16" fill="#956548"/>
+<rect x="-55" y="66" width="4" height="15" fill="#fed693"/>
+<rect x="-55" y="74" width="4" height="3" fill="#fff2c8"/>
+</g>
+<g id="pins8">
+<rect x="-46" y="68" width="5" height="16" fill="#956548"/>
+<rect x="-46" y="66" width="4" height="15" fill="#fed693"/>
+<rect x="-46" y="74" width="4" height="3" fill="#fff2c8"/>
+</g>
+<g id="pins9">
+<rect x="-37" y="68" width="5" height="16" fill="#956548"/>
+<rect x="-37" y="66" width="4" height="15" fill="#fed693"/>
+<rect x="-37" y="74" width="4" height="3" fill="#fff2c8"/>
+</g>
+<g id="pins10">
+<rect x="-28" y="68" width="5" height="16" fill="#956548"/>
+<rect x="-28" y="66" width="4" height="15" fill="#fed693"/>
+<rect x="-28" y="74" width="4" height="3" fill="#fff2c8"/>
+</g>
+<g id="pins11">
+<rect x="-19" y="68" width="5" height="16" fill="#956548"/>
+<rect x="-19" y="66" width="4" height="15" fill="#fed693"/>
+<rect x="-19" y="74" width="4" height="3" fill="#fff2c8"/>
+</g>
+<g id="pins12">
+<rect x="-10" y="68" width="5" height="16" fill="#956548"/>
+<rect x="-10" y="66" width="4" height="15" fill="#fed693"/>
+<rect x="-10" y="74" width="4" height="3" fill="#fff2c8"/>
+</g>
+<g id="pins13">
+<rect x="-1" y="68" width="5" height="16" fill="#956548"/>
+<rect x="-1" y="66" width="4" height="15" fill="#fed693"/>
+<rect x="-1" y="74" width="4" height="3" fill="#fff2c8"/>
+</g>
+<g id="pins14">
+<rect x="8" y="68" width="5" height="16" fill="#956548"/>
+<rect x="8" y="66" width="4" height="15" fill="#fed693"/>
+<rect x="8" y="74" width="4" height="3" fill="#fff2c8"/>
+</g>
+<g id="pins15">
+<rect x="17" y="68" width="5" height="16" fill="#956548"/>
+<rect x="17" y="66" width="4" height="15" fill="#fed693"/>
+<rect x="17" y="74" width="4" height="3" fill="#fff2c8"/>
+</g>
+<g id="pins16">
+<rect x="26" y="68" width="5" height="16" fill="#956548"/>
+<rect x="26" y="66" width="4" height="15" fill="#fed693"/>
+<rect x="26" y="74" width="4" height="3" fill="#fff2c8"/>
+</g>
+<g id="pins17">
+<rect x="35" y="68" width="5" height="16" fill="#956548"/>
+<rect x="35" y="66" width="4" height="15" fill="#fed693"/>
+<rect x="35" y="74" width="4" height="3" fill="#fff2c8"/>
+</g>
+<g id="pins18">
+<rect x="44" y="68" width="5" height="16" fill="#956548"/>
+<rect x="44" y="66" width="4" height="15" fill="#fed693"/>
+<rect x="44" y="74" width="4" height="3" fill="#fff2c8"/>
+</g>
+<g id="pins19">
+<rect x="53" y="68" width="5" height="16" fill="#956548"/>
+<rect x="53" y="66" width="4" height="15" fill="#fed693"/>
+<rect x="53" y="74" width="4" height="3" fill="#fff2c8"/>
+</g>
+<g id="pins20">
+<rect x="62" y="68" width="5" height="16" fill="#956548"/>
+<rect x="62" y="66" width="4" height="15" fill="#fed693"/>
+<rect x="62" y="74" width="4" height="3" fill="#fff2c8"/>
+</g>
+</defs>
+<style>
+@media (max-width: 640px) {
+  .caption { display:none }
+  .component { font-size:46px }
+  #cat-inside { transform:translate(924px,510px) scale(1.62) rotate(-6deg) }
+}
+#still:target *{animation:none}
+@media (prefers-reduced-motion:no-preference) {
+  .socket { animation: seat .82s cubic-bezier(.38,.05,.2,1) both }
+  .eyelids { animation: blink 6s steps(1) infinite }
+  @keyframes seat { from { transform:translateY(-45px) } to { transform:translateY(0) } }
+  @keyframes blink { 14%,73% { opacity:1 } 16%,75% { opacity:0 } }
+  .signal, .run {
+    stroke-linecap:round;
+    stroke-dasharray:11 150;
+    --start:18; --end:-36;
+    animation: packet 6s var(--at) linear infinite both;
+  }
+  .signal { stroke-dasharray:24 210; --start:25; --end:-183 }
+  .signal.out { --start:-183; --end:25 }
+  .run.bus { --end:-123; animation-delay:calc(var(--at) + .13s) }
+  .in .run { --start:-36; --end:18 }
+  .in .run.bus { --start:-123 }
+  .led { transform-box:fill-box; transform-origin:center; animation:lamp 6s var(--at) ease-in-out infinite both }
+  .led.next { animation-delay:calc(var(--at) + .12s) }
+  .active { animation:active 6s var(--at) ease-in-out infinite both }
+  @keyframes lamp { 0%,14%,100% { opacity:.5 } 5% { opacity:1; transform:scale(1.6) } 14% { transform:scale(1) } }
+  @keyframes packet {
+    0% { stroke-dashoffset:var(--start); opacity:0 }
+    1%,7% { opacity:1 }
+    9%,100% { stroke-dashoffset:var(--end); opacity:0 }
+  }
+  @keyframes active { 0%,15%,100% { opacity:0 } 5% { opacity:.96 } }
+}
+</style>
+<g id="still">
+<rect x="0" y="0" width="1200" height="652" fill="#0a0e13"/>
+<rect x="0" y="0" width="1200" height="652" fill="url(#bg)"/>
+<path d="M60 333L600 50 1140 333 600 618Z" fill="none" stroke="#3f5259" stroke-width="1.5" stroke-dasharray="6 9"/>
+<g transform="matrix(1 .525 -1 .525 600 346)">
+<rect x="-223" y="-223" width="446" height="446" fill="#0b1018"/>
+</g>
+<g transform="matrix(1 .525 -1 .525 600 342)">
+<rect x="-223" y="-223" width="446" height="446" fill="#476464"/>
+</g>
+<g transform="matrix(1 .525 -1 .525 600 338)">
+<rect x="-223" y="-223" width="446" height="446" fill="#12202a"/>
+</g>
+<g transform="matrix(1 .525 -1 .525 600 334)">
+<rect x="-223" y="-223" width="446" height="446" fill="#0e141e"/>
+</g>
+<g transform="matrix(1 .525 -1 .525 600 330)">
+<rect x="-223" y="-223" width="446" height="446" fill="#ffa54a"/>
+</g>
+<g transform="matrix(1 .525 -1 .525 600 327)">
+<rect x="-223" y="-223" width="446" height="446" fill="#203133"/>
+</g>
+<g transform="matrix(1 .525 -1 .525 600 322)">
+<rect x="-223" y="-223" width="446" height="446" fill="url(#pcb)" stroke="#96e3dd" stroke-width="2"/>
+<rect x="-217" y="-217" width="434" height="434" fill="none" stroke="#6f9185" stroke-width="1"/>
+<g transform="rotate(0)" class="in" style="--at:1.96s">
+<use href="#bolt" x="-197" y="-197" />
+<path d="M-36 -80v-13l6 -6V-111" fill="none" stroke="#96e3dd" stroke-width="2" />
+<path d="M-36 -80v-13l6 -6V-111" fill="none" stroke="#fff7bd" stroke-width="4" class="run" opacity="0"/>
+<path d="M-36 -187v-7l10 -10h51" fill="none" stroke="#739896" stroke-width="1.4" />
+<rect x="-39" y="-220" width="6" height="15" fill="#e4bc84"/>
+<path d="M-27 -80v-13l6 -6V-111" fill="none" stroke="#96e3dd" stroke-width="2" />
+<path d="M-27 -187v-7l10 -10h51" fill="none" stroke="#739896" stroke-width="1.4" />
+<rect x="-30" y="-220" width="6" height="15" fill="#e4bc84"/>
+<path d="M-18 -80v-13l6 -6V-111" fill="none" stroke="#96e3dd" stroke-width="2" />
+<path d="M-18 -187v-7l10 -10h51" fill="none" stroke="#739896" stroke-width="1.4" />
+<rect x="-21" y="-220" width="6" height="15" fill="#e4bc84"/>
+<path d="M-9 -80v-13l6 -6V-111" fill="none" stroke="#96e3dd" stroke-width="2" />
+<path d="M-9 -187v-7l10 -10h51" fill="none" stroke="#739896" stroke-width="1.4" />
+<rect x="-12" y="-220" width="6" height="15" fill="#e4bc84"/>
+<path d="M0 -80v-13l6 -6V-111" fill="none" stroke="#96e3dd" stroke-width="2" />
+<path d="M0 -80v-13l6 -6V-111" fill="none" stroke="#fff7bd" stroke-width="4" class="run" opacity="0"/>
+<path d="M0 -187v-7l24 -10h60" fill="none" stroke="#739896" stroke-width="1.4" />
+<rect x="-3" y="-220" width="6" height="15" fill="#e4bc84"/>
+<path d="M9 -80v-13l-6 -6V-111" fill="none" stroke="#96e3dd" stroke-width="2" />
+<path d="M9 -187v-7l24 -10h60" fill="none" stroke="#739896" stroke-width="1.4" />
+<rect x="6" y="-220" width="6" height="15" fill="#e4bc84"/>
+<path d="M18 -80v-13l-6 -6V-111" fill="none" stroke="#96e3dd" stroke-width="2" />
+<path d="M18 -187v-7l24 -10h60" fill="none" stroke="#739896" stroke-width="1.4" />
+<rect x="15" y="-220" width="6" height="15" fill="#e4bc84"/>
+<path d="M27 -80v-13l-6 -6V-111" fill="none" stroke="#96e3dd" stroke-width="2" />
+<path d="M27 -187v-7l24 -10h60" fill="none" stroke="#739896" stroke-width="1.4" />
+<rect x="24" y="-220" width="6" height="15" fill="#e4bc84"/>
+<path d="M36 -80v-13l-6 -6V-111" fill="none" stroke="#96e3dd" stroke-width="2" />
+<path d="M36 -80v-13l-6 -6V-111" fill="none" stroke="#fff7bd" stroke-width="4" class="run" opacity="0"/>
+<path d="M36 -187v-7l24 -10h60" fill="none" stroke="#739896" stroke-width="1.4" />
+<rect x="33" y="-220" width="6" height="15" fill="#e4bc84"/>
+<path d="M55 -146v45l48 48H132" fill="none" stroke="#729388" stroke-width="1.5" />
+<path d="M61 -146v40l45 45H132" fill="none" stroke="#bb9559" stroke-width="1.5" />
+<path d="M67 -146v35l42 42H132" fill="none" stroke="#729388" stroke-width="1.5" />
+<path d="M67 -146v35l42 42H132" fill="none" stroke="#ffeabc" stroke-width="3" class="run bus" opacity="0"/>
+<path d="M73 -146v30l39 39H132" fill="none" stroke="#bb9559" stroke-width="1.5" />
+<path d="M79 -146v25l36 36H132" fill="none" stroke="#729388" stroke-width="1.5" />
+<path d="M85 -146v20l33 33H132" fill="none" stroke="#bb9559" stroke-width="1.5" />
+<use href="#via" x="-73" y="-195" />
+<use href="#via" x="124" y="-162" />
+<use href="#lampbit" x="-158" y="-105" />
+<rect x="117" y="-151" width="9" height="24" fill="#bfb392"/>
+<rect x="117" y="-147" width="9" height="16" fill="#444955"/>
+<use href="#via" x="-61" y="-195" />
+<use href="#via" x="137" y="-162" />
+<use href="#lampbit" x="-143" y="-105" class="led"/>
+<rect x="130" y="-151" width="9" height="24" fill="#bfb392"/>
+<rect x="130" y="-147" width="9" height="16" fill="#444955"/>
+<use href="#via" x="-49" y="-195" />
+<use href="#via" x="150" y="-162" />
+<use href="#lampbit" x="-128" y="-105" />
+<rect x="143" y="-151" width="9" height="24" fill="#bfb392"/>
+<rect x="143" y="-147" width="9" height="16" fill="#444955"/>
+<use href="#via" x="-37" y="-195" />
+<use href="#via" x="163" y="-162" />
+<use href="#lampbit" x="-113" y="-105" class="led next"/>
+<rect x="156" y="-151" width="9" height="24" fill="#bfb392"/>
+<rect x="156" y="-147" width="9" height="16" fill="#444955"/>
+<rect x="-169" y="-169" width="68" height="45" fill="#14252d" stroke="#65837e" stroke-width="1"/>
+<rect x="-162" y="-163" width="7" height="33" fill="#87aca8"/>
+<rect x="-162" y="-159" width="7" height="25" fill="#111b24"/>
+<rect x="-150" y="-163" width="7" height="33" fill="#87aca8"/>
+<rect x="-150" y="-159" width="7" height="25" fill="#111b24"/>
+<rect x="-138" y="-163" width="7" height="33" fill="#87aca8"/>
+<rect x="-138" y="-159" width="7" height="25" fill="#111b24"/>
+<rect x="-126" y="-163" width="7" height="33" fill="#87aca8"/>
+<rect x="-126" y="-159" width="7" height="25" fill="#111b24"/>
+<rect x="-114" y="-163" width="7" height="33" fill="#87aca8"/>
+<rect x="-114" y="-159" width="7" height="25" fill="#111b24"/>
+<circle cx="120" cy="-96" r="16" fill="#77a399" stroke="#96e3dd" stroke-width="1"/>
+<circle cx="120" cy="-96" r="11" fill="#14252d"/>
+<path d="M116 -96h8M120 -100v8" fill="none" stroke="#96e3dd" stroke-width="2" />
+<path d="M-45 -99H-90V-179H-132" fill="none" stroke="#d1a062" stroke-width="2" />
+<use href="#via" x="-134" y="-179" />
+</g>
+<g transform="rotate(90)" class="out" style="--at:3.49s">
+<use href="#bolt" x="-197" y="-197" />
+<path d="M-36 -80v-13l6 -6V-111" fill="none" stroke="#ffbb67" stroke-width="2" />
+<path d="M-36 -80v-13l6 -6V-111" fill="none" stroke="#fff7bd" stroke-width="4" class="run" opacity="0"/>
+<path d="M-36 -187v-7l10 -10h51" fill="none" stroke="#739896" stroke-width="1.4" />
+<rect x="-39" y="-220" width="6" height="15" fill="#e4bc84"/>
+<path d="M-27 -80v-13l6 -6V-111" fill="none" stroke="#ffbb67" stroke-width="2" />
+<path d="M-27 -187v-7l10 -10h51" fill="none" stroke="#739896" stroke-width="1.4" />
+<rect x="-30" y="-220" width="6" height="15" fill="#e4bc84"/>
+<path d="M-18 -80v-13l6 -6V-111" fill="none" stroke="#ffbb67" stroke-width="2" />
+<path d="M-18 -187v-7l10 -10h51" fill="none" stroke="#739896" stroke-width="1.4" />
+<rect x="-21" y="-220" width="6" height="15" fill="#e4bc84"/>
+<path d="M-9 -80v-13l6 -6V-111" fill="none" stroke="#ffbb67" stroke-width="2" />
+<path d="M-9 -187v-7l10 -10h51" fill="none" stroke="#739896" stroke-width="1.4" />
+<rect x="-12" y="-220" width="6" height="15" fill="#e4bc84"/>
+<path d="M0 -80v-13l6 -6V-111" fill="none" stroke="#ffbb67" stroke-width="2" />
+<path d="M0 -80v-13l6 -6V-111" fill="none" stroke="#fff7bd" stroke-width="4" class="run" opacity="0"/>
+<path d="M0 -187v-7l24 -10h60" fill="none" stroke="#739896" stroke-width="1.4" />
+<rect x="-3" y="-220" width="6" height="15" fill="#e4bc84"/>
+<path d="M9 -80v-13l-6 -6V-111" fill="none" stroke="#ffbb67" stroke-width="2" />
+<path d="M9 -187v-7l24 -10h60" fill="none" stroke="#739896" stroke-width="1.4" />
+<rect x="6" y="-220" width="6" height="15" fill="#e4bc84"/>
+<path d="M18 -80v-13l-6 -6V-111" fill="none" stroke="#ffbb67" stroke-width="2" />
+<path d="M18 -187v-7l24 -10h60" fill="none" stroke="#739896" stroke-width="1.4" />
+<rect x="15" y="-220" width="6" height="15" fill="#e4bc84"/>
+<path d="M27 -80v-13l-6 -6V-111" fill="none" stroke="#ffbb67" stroke-width="2" />
+<path d="M27 -187v-7l24 -10h60" fill="none" stroke="#739896" stroke-width="1.4" />
+<rect x="24" y="-220" width="6" height="15" fill="#e4bc84"/>
+<path d="M36 -80v-13l-6 -6V-111" fill="none" stroke="#ffbb67" stroke-width="2" />
+<path d="M36 -80v-13l-6 -6V-111" fill="none" stroke="#fff7bd" stroke-width="4" class="run" opacity="0"/>
+<path d="M36 -187v-7l24 -10h60" fill="none" stroke="#739896" stroke-width="1.4" />
+<rect x="33" y="-220" width="6" height="15" fill="#e4bc84"/>
+<path d="M55 -146v45l48 48H132" fill="none" stroke="#729388" stroke-width="1.5" />
+<path d="M61 -146v40l45 45H132" fill="none" stroke="#bb9559" stroke-width="1.5" />
+<path d="M67 -146v35l42 42H132" fill="none" stroke="#729388" stroke-width="1.5" />
+<path d="M67 -146v35l42 42H132" fill="none" stroke="#ffeabc" stroke-width="3" class="run bus" opacity="0"/>
+<path d="M73 -146v30l39 39H132" fill="none" stroke="#bb9559" stroke-width="1.5" />
+<path d="M79 -146v25l36 36H132" fill="none" stroke="#729388" stroke-width="1.5" />
+<path d="M85 -146v20l33 33H132" fill="none" stroke="#bb9559" stroke-width="1.5" />
+<use href="#via" x="-73" y="-195" />
+<use href="#via" x="124" y="-162" />
+<use href="#lampbit" x="-158" y="-105" />
+<rect x="117" y="-151" width="9" height="24" fill="#bfb392"/>
+<rect x="117" y="-147" width="9" height="16" fill="#444955"/>
+<use href="#via" x="-61" y="-195" />
+<use href="#via" x="137" y="-162" />
+<use href="#lampbit" x="-143" y="-105" class="led"/>
+<rect x="130" y="-151" width="9" height="24" fill="#bfb392"/>
+<rect x="130" y="-147" width="9" height="16" fill="#444955"/>
+<use href="#via" x="-49" y="-195" />
+<use href="#via" x="150" y="-162" />
+<use href="#lampbit" x="-128" y="-105" />
+<rect x="143" y="-151" width="9" height="24" fill="#bfb392"/>
+<rect x="143" y="-147" width="9" height="16" fill="#444955"/>
+<use href="#via" x="-37" y="-195" />
+<use href="#via" x="163" y="-162" />
+<use href="#lampbit" x="-113" y="-105" class="led next"/>
+<rect x="156" y="-151" width="9" height="24" fill="#bfb392"/>
+<rect x="156" y="-147" width="9" height="16" fill="#444955"/>
+<rect x="-169" y="-169" width="68" height="45" fill="#14252d" stroke="#65837e" stroke-width="1"/>
+<rect x="-162" y="-163" width="7" height="33" fill="#87aca8"/>
+<rect x="-162" y="-159" width="7" height="25" fill="#111b24"/>
+<rect x="-150" y="-163" width="7" height="33" fill="#87aca8"/>
+<rect x="-150" y="-159" width="7" height="25" fill="#111b24"/>
+<rect x="-138" y="-163" width="7" height="33" fill="#87aca8"/>
+<rect x="-138" y="-159" width="7" height="25" fill="#111b24"/>
+<rect x="-126" y="-163" width="7" height="33" fill="#87aca8"/>
+<rect x="-126" y="-159" width="7" height="25" fill="#111b24"/>
+<rect x="-114" y="-163" width="7" height="33" fill="#87aca8"/>
+<rect x="-114" y="-159" width="7" height="25" fill="#111b24"/>
+<circle cx="120" cy="-96" r="16" fill="#77a399" stroke="#96e3dd" stroke-width="1"/>
+<circle cx="120" cy="-96" r="11" fill="#14252d"/>
+<path d="M116 -96h8M120 -100v8" fill="none" stroke="#96e3dd" stroke-width="2" />
+<path d="M-45 -99H-90V-179H-132" fill="none" stroke="#d1a062" stroke-width="2" />
+<use href="#via" x="-134" y="-179" />
+</g>
+<g transform="rotate(180)" class="out" style="--at:2.57s">
+<use href="#bolt" x="-197" y="-197" />
+<path d="M-36 -80v-13l6 -6V-111" fill="none" stroke="#ffbb67" stroke-width="2" />
+<path d="M-36 -80v-13l6 -6V-111" fill="none" stroke="#fff7bd" stroke-width="4" class="run" opacity="0"/>
+<path d="M-36 -187v-7l10 -10h51" fill="none" stroke="#739896" stroke-width="1.4" />
+<rect x="-39" y="-220" width="6" height="15" fill="#e4bc84"/>
+<path d="M-27 -80v-13l6 -6V-111" fill="none" stroke="#ffbb67" stroke-width="2" />
+<path d="M-27 -187v-7l10 -10h51" fill="none" stroke="#739896" stroke-width="1.4" />
+<rect x="-30" y="-220" width="6" height="15" fill="#e4bc84"/>
+<path d="M-18 -80v-13l6 -6V-111" fill="none" stroke="#ffbb67" stroke-width="2" />
+<path d="M-18 -187v-7l10 -10h51" fill="none" stroke="#739896" stroke-width="1.4" />
+<rect x="-21" y="-220" width="6" height="15" fill="#e4bc84"/>
+<path d="M-9 -80v-13l6 -6V-111" fill="none" stroke="#ffbb67" stroke-width="2" />
+<path d="M-9 -187v-7l10 -10h51" fill="none" stroke="#739896" stroke-width="1.4" />
+<rect x="-12" y="-220" width="6" height="15" fill="#e4bc84"/>
+<path d="M0 -80v-13l6 -6V-111" fill="none" stroke="#ffbb67" stroke-width="2" />
+<path d="M0 -80v-13l6 -6V-111" fill="none" stroke="#fff7bd" stroke-width="4" class="run" opacity="0"/>
+<path d="M0 -187v-7l24 -10h60" fill="none" stroke="#739896" stroke-width="1.4" />
+<rect x="-3" y="-220" width="6" height="15" fill="#e4bc84"/>
+<path d="M9 -80v-13l-6 -6V-111" fill="none" stroke="#ffbb67" stroke-width="2" />
+<path d="M9 -187v-7l24 -10h60" fill="none" stroke="#739896" stroke-width="1.4" />
+<rect x="6" y="-220" width="6" height="15" fill="#e4bc84"/>
+<path d="M18 -80v-13l-6 -6V-111" fill="none" stroke="#ffbb67" stroke-width="2" />
+<path d="M18 -187v-7l24 -10h60" fill="none" stroke="#739896" stroke-width="1.4" />
+<rect x="15" y="-220" width="6" height="15" fill="#e4bc84"/>
+<path d="M27 -80v-13l-6 -6V-111" fill="none" stroke="#ffbb67" stroke-width="2" />
+<path d="M27 -187v-7l24 -10h60" fill="none" stroke="#739896" stroke-width="1.4" />
+<rect x="24" y="-220" width="6" height="15" fill="#e4bc84"/>
+<path d="M36 -80v-13l-6 -6V-111" fill="none" stroke="#ffbb67" stroke-width="2" />
+<path d="M36 -80v-13l-6 -6V-111" fill="none" stroke="#fff7bd" stroke-width="4" class="run" opacity="0"/>
+<path d="M36 -187v-7l24 -10h60" fill="none" stroke="#739896" stroke-width="1.4" />
+<rect x="33" y="-220" width="6" height="15" fill="#e4bc84"/>
+<path d="M55 -146v45l48 48H132" fill="none" stroke="#729388" stroke-width="1.5" />
+<path d="M61 -146v40l45 45H132" fill="none" stroke="#bb9559" stroke-width="1.5" />
+<path d="M67 -146v35l42 42H132" fill="none" stroke="#729388" stroke-width="1.5" />
+<path d="M67 -146v35l42 42H132" fill="none" stroke="#ffeabc" stroke-width="3" class="run bus" opacity="0"/>
+<path d="M73 -146v30l39 39H132" fill="none" stroke="#bb9559" stroke-width="1.5" />
+<path d="M79 -146v25l36 36H132" fill="none" stroke="#729388" stroke-width="1.5" />
+<path d="M85 -146v20l33 33H132" fill="none" stroke="#bb9559" stroke-width="1.5" />
+<use href="#via" x="-73" y="-195" />
+<use href="#via" x="124" y="-162" />
+<use href="#lampbit" x="-158" y="-105" />
+<rect x="117" y="-151" width="9" height="24" fill="#bfb392"/>
+<rect x="117" y="-147" width="9" height="16" fill="#444955"/>
+<use href="#via" x="-61" y="-195" />
+<use href="#via" x="137" y="-162" />
+<use href="#lampbit" x="-143" y="-105" class="led"/>
+<rect x="130" y="-151" width="9" height="24" fill="#bfb392"/>
+<rect x="130" y="-147" width="9" height="16" fill="#444955"/>
+<use href="#via" x="-49" y="-195" />
+<use href="#via" x="150" y="-162" />
+<use href="#lampbit" x="-128" y="-105" />
+<rect x="143" y="-151" width="9" height="24" fill="#bfb392"/>
+<rect x="143" y="-147" width="9" height="16" fill="#444955"/>
+<use href="#via" x="-37" y="-195" />
+<use href="#via" x="163" y="-162" />
+<use href="#lampbit" x="-113" y="-105" class="led next"/>
+<rect x="156" y="-151" width="9" height="24" fill="#bfb392"/>
+<rect x="156" y="-147" width="9" height="16" fill="#444955"/>
+<rect x="-169" y="-169" width="68" height="45" fill="#14252d" stroke="#65837e" stroke-width="1"/>
+<rect x="-162" y="-163" width="7" height="33" fill="#87aca8"/>
+<rect x="-162" y="-159" width="7" height="25" fill="#111b24"/>
+<rect x="-150" y="-163" width="7" height="33" fill="#87aca8"/>
+<rect x="-150" y="-159" width="7" height="25" fill="#111b24"/>
+<rect x="-138" y="-163" width="7" height="33" fill="#87aca8"/>
+<rect x="-138" y="-159" width="7" height="25" fill="#111b24"/>
+<rect x="-126" y="-163" width="7" height="33" fill="#87aca8"/>
+<rect x="-126" y="-159" width="7" height="25" fill="#111b24"/>
+<rect x="-114" y="-163" width="7" height="33" fill="#87aca8"/>
+<rect x="-114" y="-159" width="7" height="25" fill="#111b24"/>
+<circle cx="120" cy="-96" r="16" fill="#77a399" stroke="#96e3dd" stroke-width="1"/>
+<circle cx="120" cy="-96" r="11" fill="#14252d"/>
+<path d="M116 -96h8M120 -100v8" fill="none" stroke="#96e3dd" stroke-width="2" />
+<path d="M-45 -99H-90V-179H-132" fill="none" stroke="#d1a062" stroke-width="2" />
+<use href="#via" x="-134" y="-179" />
+</g>
+<g transform="rotate(270)" class="in" style="--at:1.16s">
+<use href="#bolt" x="-197" y="-197" />
+<path d="M-36 -80v-13l6 -6V-111" fill="none" stroke="#96e3dd" stroke-width="2" />
+<path d="M-36 -80v-13l6 -6V-111" fill="none" stroke="#fff7bd" stroke-width="4" class="run" opacity="0"/>
+<path d="M-36 -187v-7l10 -10h51" fill="none" stroke="#739896" stroke-width="1.4" />
+<rect x="-39" y="-220" width="6" height="15" fill="#e4bc84"/>
+<path d="M-27 -80v-13l6 -6V-111" fill="none" stroke="#96e3dd" stroke-width="2" />
+<path d="M-27 -187v-7l10 -10h51" fill="none" stroke="#739896" stroke-width="1.4" />
+<rect x="-30" y="-220" width="6" height="15" fill="#e4bc84"/>
+<path d="M-18 -80v-13l6 -6V-111" fill="none" stroke="#96e3dd" stroke-width="2" />
+<path d="M-18 -187v-7l10 -10h51" fill="none" stroke="#739896" stroke-width="1.4" />
+<rect x="-21" y="-220" width="6" height="15" fill="#e4bc84"/>
+<path d="M-9 -80v-13l6 -6V-111" fill="none" stroke="#96e3dd" stroke-width="2" />
+<path d="M-9 -187v-7l10 -10h51" fill="none" stroke="#739896" stroke-width="1.4" />
+<rect x="-12" y="-220" width="6" height="15" fill="#e4bc84"/>
+<path d="M0 -80v-13l6 -6V-111" fill="none" stroke="#96e3dd" stroke-width="2" />
+<path d="M0 -80v-13l6 -6V-111" fill="none" stroke="#fff7bd" stroke-width="4" class="run" opacity="0"/>
+<path d="M0 -187v-7l24 -10h60" fill="none" stroke="#739896" stroke-width="1.4" />
+<rect x="-3" y="-220" width="6" height="15" fill="#e4bc84"/>
+<path d="M9 -80v-13l-6 -6V-111" fill="none" stroke="#96e3dd" stroke-width="2" />
+<path d="M9 -187v-7l24 -10h60" fill="none" stroke="#739896" stroke-width="1.4" />
+<rect x="6" y="-220" width="6" height="15" fill="#e4bc84"/>
+<path d="M18 -80v-13l-6 -6V-111" fill="none" stroke="#96e3dd" stroke-width="2" />
+<path d="M18 -187v-7l24 -10h60" fill="none" stroke="#739896" stroke-width="1.4" />
+<rect x="15" y="-220" width="6" height="15" fill="#e4bc84"/>
+<path d="M27 -80v-13l-6 -6V-111" fill="none" stroke="#96e3dd" stroke-width="2" />
+<path d="M27 -187v-7l24 -10h60" fill="none" stroke="#739896" stroke-width="1.4" />
+<rect x="24" y="-220" width="6" height="15" fill="#e4bc84"/>
+<path d="M36 -80v-13l-6 -6V-111" fill="none" stroke="#96e3dd" stroke-width="2" />
+<path d="M36 -80v-13l-6 -6V-111" fill="none" stroke="#fff7bd" stroke-width="4" class="run" opacity="0"/>
+<path d="M36 -187v-7l24 -10h60" fill="none" stroke="#739896" stroke-width="1.4" />
+<rect x="33" y="-220" width="6" height="15" fill="#e4bc84"/>
+<path d="M55 -146v45l48 48H132" fill="none" stroke="#729388" stroke-width="1.5" />
+<path d="M61 -146v40l45 45H132" fill="none" stroke="#bb9559" stroke-width="1.5" />
+<path d="M67 -146v35l42 42H132" fill="none" stroke="#729388" stroke-width="1.5" />
+<path d="M67 -146v35l42 42H132" fill="none" stroke="#ffeabc" stroke-width="3" class="run bus" opacity="0"/>
+<path d="M73 -146v30l39 39H132" fill="none" stroke="#bb9559" stroke-width="1.5" />
+<path d="M79 -146v25l36 36H132" fill="none" stroke="#729388" stroke-width="1.5" />
+<path d="M85 -146v20l33 33H132" fill="none" stroke="#bb9559" stroke-width="1.5" />
+<use href="#via" x="-73" y="-195" />
+<use href="#via" x="124" y="-162" />
+<use href="#lampbit" x="-158" y="-105" />
+<rect x="117" y="-151" width="9" height="24" fill="#bfb392"/>
+<rect x="117" y="-147" width="9" height="16" fill="#444955"/>
+<use href="#via" x="-61" y="-195" />
+<use href="#via" x="137" y="-162" />
+<use href="#lampbit" x="-143" y="-105" class="led"/>
+<rect x="130" y="-151" width="9" height="24" fill="#bfb392"/>
+<rect x="130" y="-147" width="9" height="16" fill="#444955"/>
+<use href="#via" x="-49" y="-195" />
+<use href="#via" x="150" y="-162" />
+<use href="#lampbit" x="-128" y="-105" />
+<rect x="143" y="-151" width="9" height="24" fill="#bfb392"/>
+<rect x="143" y="-147" width="9" height="16" fill="#444955"/>
+<use href="#via" x="-37" y="-195" />
+<use href="#via" x="163" y="-162" />
+<use href="#lampbit" x="-113" y="-105" class="led next"/>
+<rect x="156" y="-151" width="9" height="24" fill="#bfb392"/>
+<rect x="156" y="-147" width="9" height="16" fill="#444955"/>
+<rect x="-169" y="-169" width="68" height="45" fill="#14252d" stroke="#65837e" stroke-width="1"/>
+<rect x="-162" y="-163" width="7" height="33" fill="#87aca8"/>
+<rect x="-162" y="-159" width="7" height="25" fill="#111b24"/>
+<rect x="-150" y="-163" width="7" height="33" fill="#87aca8"/>
+<rect x="-150" y="-159" width="7" height="25" fill="#111b24"/>
+<rect x="-138" y="-163" width="7" height="33" fill="#87aca8"/>
+<rect x="-138" y="-159" width="7" height="25" fill="#111b24"/>
+<rect x="-126" y="-163" width="7" height="33" fill="#87aca8"/>
+<rect x="-126" y="-159" width="7" height="25" fill="#111b24"/>
+<rect x="-114" y="-163" width="7" height="33" fill="#87aca8"/>
+<rect x="-114" y="-159" width="7" height="25" fill="#111b24"/>
+<circle cx="120" cy="-96" r="16" fill="#77a399" stroke="#96e3dd" stroke-width="1"/>
+<circle cx="120" cy="-96" r="11" fill="#14252d"/>
+<path d="M116 -96h8M120 -100v8" fill="none" stroke="#96e3dd" stroke-width="2" />
+<path d="M-45 -99H-90V-179H-132" fill="none" stroke="#d1a062" stroke-width="2" />
+<use href="#via" x="-134" y="-179" />
+</g>
+</g>
+<g transform="matrix(1 .525 -1 .525 600 322)">
+<rect x="-189" y="-39" width="78" height="78" fill="#080d13" stroke="#212d31" stroke-width="1"/>
+</g>
+<g transform="matrix(1 .525 -1 .525 600 318)">
+<rect x="-189" y="-39" width="78" height="78" fill="#080d13" stroke="#45412f" stroke-width="1"/>
+</g>
+<g transform="matrix(1 .525 -1 .525 600 314)">
+<rect x="-189" y="-39" width="78" height="78" fill="#080d13" stroke="#212d31" stroke-width="1"/>
+</g>
+<g transform="matrix(1 .525 -1 .525 600 310)">
+<rect x="-189" y="-39" width="78" height="78" fill="#080d13" stroke="#45412f" stroke-width="1"/>
+</g>
+<g transform="matrix(1 .525 -1 .525 600 308)">
+<g transform="translate(-150 0)">
+<g transform="translate(0 0)">
+<g transform="rotate(0)">
+<use href="#pins0"/>
+</g>
+<g transform="rotate(90)">
+<use href="#pins0"/>
+</g>
+<g transform="rotate(180)">
+<use href="#pins0"/>
+</g>
+<g transform="rotate(270)">
+<use href="#pins0"/>
+</g>
+<g transform="rotate(0)">
+<use href="#pins1"/>
+</g>
+<g transform="rotate(90)">
+<use href="#pins1"/>
+</g>
+<g transform="rotate(180)">
+<use href="#pins1"/>
+</g>
+<g transform="rotate(270)">
+<use href="#pins1"/>
+</g>
+<g transform="rotate(0)">
+<use href="#pins2"/>
+</g>
+<g transform="rotate(90)">
+<use href="#pins2"/>
+</g>
+<g transform="rotate(180)">
+<use href="#pins2"/>
+</g>
+<g transform="rotate(270)">
+<use href="#pins2"/>
+</g>
+<g transform="rotate(0)">
+<use href="#pins3"/>
+</g>
+<g transform="rotate(90)">
+<use href="#pins3"/>
+</g>
+<g transform="rotate(180)">
+<use href="#pins3"/>
+</g>
+<g transform="rotate(270)">
+<use href="#pins3"/>
+</g>
+<g transform="rotate(0)">
+<use href="#pins4"/>
+</g>
+<g transform="rotate(90)">
+<use href="#pins4"/>
+</g>
+<g transform="rotate(180)">
+<use href="#pins4"/>
+</g>
+<g transform="rotate(270)">
+<use href="#pins4"/>
+</g>
+<g transform="rotate(0)">
+<use href="#pins5"/>
+</g>
+<g transform="rotate(90)">
+<use href="#pins5"/>
+</g>
+<g transform="rotate(180)">
+<use href="#pins5"/>
+</g>
+<g transform="rotate(270)">
+<use href="#pins5"/>
+</g>
+<rect x="-39" y="-39" width="78" height="78" fill="#12171b" stroke="#96e3dd" stroke-width="1.7"/>
+<rect x="-33" y="-33" width="66" height="66" fill="#202731" stroke="#856d56" stroke-width="1"/>
+<rect x="-27" y="-27" width="54" height="54" fill="url(#die)" stroke="#96e3dd" stroke-width="1"/>
+<rect class="active" style="--at:0.96s" x="-37" y="-37" width="74" height="74" fill="none" stroke="#ffefb5" stroke-width="4" opacity="0"/>
+<text x="0" y="7" text-anchor="middle" fill="#96e3dd" font-size="20" font-weight="700">MEM</text>
+<circle cx="-33" cy="-33" r="3" fill="#96e3dd"/>
+</g>
+</g>
+</g>
+<g transform="matrix(1 .525 -1 .525 600 322)">
+<rect x="-39" y="-189" width="78" height="78" fill="#080d13" stroke="#212d31" stroke-width="1"/>
+</g>
+<g transform="matrix(1 .525 -1 .525 600 318)">
+<rect x="-39" y="-189" width="78" height="78" fill="#080d13" stroke="#45412f" stroke-width="1"/>
+</g>
+<g transform="matrix(1 .525 -1 .525 600 314)">
+<rect x="-39" y="-189" width="78" height="78" fill="#080d13" stroke="#212d31" stroke-width="1"/>
+</g>
+<g transform="matrix(1 .525 -1 .525 600 310)">
+<rect x="-39" y="-189" width="78" height="78" fill="#080d13" stroke="#45412f" stroke-width="1"/>
+</g>
+<g transform="matrix(1 .525 -1 .525 600 308)">
+<g transform="translate(0 -150)">
+<g transform="translate(0 0)">
+<g transform="rotate(0)">
+<use href="#pins0"/>
+</g>
+<g transform="rotate(90)">
+<use href="#pins0"/>
+</g>
+<g transform="rotate(180)">
+<use href="#pins0"/>
+</g>
+<g transform="rotate(270)">
+<use href="#pins0"/>
+</g>
+<g transform="rotate(0)">
+<use href="#pins1"/>
+</g>
+<g transform="rotate(90)">
+<use href="#pins1"/>
+</g>
+<g transform="rotate(180)">
+<use href="#pins1"/>
+</g>
+<g transform="rotate(270)">
+<use href="#pins1"/>
+</g>
+<g transform="rotate(0)">
+<use href="#pins2"/>
+</g>
+<g transform="rotate(90)">
+<use href="#pins2"/>
+</g>
+<g transform="rotate(180)">
+<use href="#pins2"/>
+</g>
+<g transform="rotate(270)">
+<use href="#pins2"/>
+</g>
+<g transform="rotate(0)">
+<use href="#pins3"/>
+</g>
+<g transform="rotate(90)">
+<use href="#pins3"/>
+</g>
+<g transform="rotate(180)">
+<use href="#pins3"/>
+</g>
+<g transform="rotate(270)">
+<use href="#pins3"/>
+</g>
+<g transform="rotate(0)">
+<use href="#pins4"/>
+</g>
+<g transform="rotate(90)">
+<use href="#pins4"/>
+</g>
+<g transform="rotate(180)">
+<use href="#pins4"/>
+</g>
+<g transform="rotate(270)">
+<use href="#pins4"/>
+</g>
+<g transform="rotate(0)">
+<use href="#pins5"/>
+</g>
+<g transform="rotate(90)">
+<use href="#pins5"/>
+</g>
+<g transform="rotate(180)">
+<use href="#pins5"/>
+</g>
+<g transform="rotate(270)">
+<use href="#pins5"/>
+</g>
+<rect x="-39" y="-39" width="78" height="78" fill="#12171b" stroke="#96e3dd" stroke-width="1.7"/>
+<rect x="-33" y="-33" width="66" height="66" fill="#202731" stroke="#856d56" stroke-width="1"/>
+<rect x="-27" y="-27" width="54" height="54" fill="url(#die)" stroke="#96e3dd" stroke-width="1"/>
+<rect class="active" style="--at:1.76s" x="-37" y="-37" width="74" height="74" fill="none" stroke="#ffefb5" stroke-width="4" opacity="0"/>
+<text x="0" y="7" text-anchor="middle" fill="#96e3dd" font-size="20" font-weight="700">CTX</text>
+<circle cx="-33" cy="-33" r="3" fill="#96e3dd"/>
+</g>
+</g>
+</g>
+<g transform="matrix(1 .525 -1 .525 600 322)">
+<rect x="-72" y="-72" width="144" height="144" fill="#080d13" stroke="#212d31" stroke-width="1"/>
+</g>
+<g transform="matrix(1 .525 -1 .525 600 318)">
+<rect x="-72" y="-72" width="144" height="144" fill="#080d13" stroke="#45412f" stroke-width="1"/>
+</g>
+<g transform="matrix(1 .525 -1 .525 600 314)">
+<rect x="-72" y="-72" width="144" height="144" fill="#080d13" stroke="#212d31" stroke-width="1"/>
+</g>
+<g transform="matrix(1 .525 -1 .525 600 310)">
+<rect x="-72" y="-72" width="144" height="144" fill="#080d13" stroke="#45412f" stroke-width="1"/>
+</g>
+<g transform="matrix(1 .525 -1 .525 600 306)">
+<rect x="-72" y="-72" width="144" height="144" fill="#080d13" stroke="#212d31" stroke-width="1"/>
+</g>
+<g transform="matrix(1 .525 -1 .525 600 302)">
+<rect x="-72" y="-72" width="144" height="144" fill="#080d13" stroke="#45412f" stroke-width="1"/>
+</g>
+<g class="socket">
+<g transform="matrix(1 .525 -1 .525 600 296)">
+<g transform="translate(0 0)">
+<g transform="translate(0 0)">
+<g transform="rotate(0)">
+<use href="#pins6"/>
+</g>
+<g transform="rotate(90)">
+<use href="#pins6"/>
+</g>
+<g transform="rotate(180)">
+<use href="#pins6"/>
+</g>
+<g transform="rotate(270)">
+<use href="#pins6"/>
+</g>
+<g transform="rotate(0)">
+<use href="#pins7"/>
+</g>
+<g transform="rotate(90)">
+<use href="#pins7"/>
+</g>
+<g transform="rotate(180)">
+<use href="#pins7"/>
+</g>
+<g transform="rotate(270)">
+<use href="#pins7"/>
+</g>
+<g transform="rotate(0)">
+<use href="#pins8"/>
+</g>
+<g transform="rotate(90)">
+<use href="#pins8"/>
+</g>
+<g transform="rotate(180)">
+<use href="#pins8"/>
+</g>
+<g transform="rotate(270)">
+<use href="#pins8"/>
+</g>
+<g transform="rotate(0)">
+<use href="#pins9"/>
+</g>
+<g transform="rotate(90)">
+<use href="#pins9"/>
+</g>
+<g transform="rotate(180)">
+<use href="#pins9"/>
+</g>
+<g transform="rotate(270)">
+<use href="#pins9"/>
+</g>
+<g transform="rotate(0)">
+<use href="#pins10"/>
+</g>
+<g transform="rotate(90)">
+<use href="#pins10"/>
+</g>
+<g transform="rotate(180)">
+<use href="#pins10"/>
+</g>
+<g transform="rotate(270)">
+<use href="#pins10"/>
+</g>
+<g transform="rotate(0)">
+<use href="#pins11"/>
+</g>
+<g transform="rotate(90)">
+<use href="#pins11"/>
+</g>
+<g transform="rotate(180)">
+<use href="#pins11"/>
+</g>
+<g transform="rotate(270)">
+<use href="#pins11"/>
+</g>
+<g transform="rotate(0)">
+<use href="#pins12"/>
+</g>
+<g transform="rotate(90)">
+<use href="#pins12"/>
+</g>
+<g transform="rotate(180)">
+<use href="#pins12"/>
+</g>
+<g transform="rotate(270)">
+<use href="#pins12"/>
+</g>
+<g transform="rotate(0)">
+<use href="#pins13"/>
+</g>
+<g transform="rotate(90)">
+<use href="#pins13"/>
+</g>
+<g transform="rotate(180)">
+<use href="#pins13"/>
+</g>
+<g transform="rotate(270)">
+<use href="#pins13"/>
+</g>
+<g transform="rotate(0)">
+<use href="#pins14"/>
+</g>
+<g transform="rotate(90)">
+<use href="#pins14"/>
+</g>
+<g transform="rotate(180)">
+<use href="#pins14"/>
+</g>
+<g transform="rotate(270)">
+<use href="#pins14"/>
+</g>
+<g transform="rotate(0)">
+<use href="#pins15"/>
+</g>
+<g transform="rotate(90)">
+<use href="#pins15"/>
+</g>
+<g transform="rotate(180)">
+<use href="#pins15"/>
+</g>
+<g transform="rotate(270)">
+<use href="#pins15"/>
+</g>
+<g transform="rotate(0)">
+<use href="#pins16"/>
+</g>
+<g transform="rotate(90)">
+<use href="#pins16"/>
+</g>
+<g transform="rotate(180)">
+<use href="#pins16"/>
+</g>
+<g transform="rotate(270)">
+<use href="#pins16"/>
+</g>
+<g transform="rotate(0)">
+<use href="#pins17"/>
+</g>
+<g transform="rotate(90)">
+<use href="#pins17"/>
+</g>
+<g transform="rotate(180)">
+<use href="#pins17"/>
+</g>
+<g transform="rotate(270)">
+<use href="#pins17"/>
+</g>
+<g transform="rotate(0)">
+<use href="#pins18"/>
+</g>
+<g transform="rotate(90)">
+<use href="#pins18"/>
+</g>
+<g transform="rotate(180)">
+<use href="#pins18"/>
+</g>
+<g transform="rotate(270)">
+<use href="#pins18"/>
+</g>
+<g transform="rotate(0)">
+<use href="#pins19"/>
+</g>
+<g transform="rotate(90)">
+<use href="#pins19"/>
+</g>
+<g transform="rotate(180)">
+<use href="#pins19"/>
+</g>
+<g transform="rotate(270)">
+<use href="#pins19"/>
+</g>
+<g transform="rotate(0)">
+<use href="#pins20"/>
+</g>
+<g transform="rotate(90)">
+<use href="#pins20"/>
+</g>
+<g transform="rotate(180)">
+<use href="#pins20"/>
+</g>
+<g transform="rotate(270)">
+<use href="#pins20"/>
+</g>
+<rect x="-72" y="-72" width="144" height="144" fill="#12171b" stroke="#ffbb67" stroke-width="1.7"/>
+<rect x="-66" y="-66" width="132" height="132" fill="#202731" stroke="#856d56" stroke-width="1"/>
+<rect x="-60" y="-60" width="120" height="120" fill="url(#die)" stroke="#ffbb67" stroke-width="1"/>
+<rect x="-54" y="-54" width="108" height="108" fill="#15141c" stroke="#ffbb67" stroke-width="2.5"/>
+<rect x="-48" y="-48" width="96" height="96" fill="url(#etch)"/>
+<rect class="active" style="--at:2.16s" x="-54" y="-54" width="108" height="108" fill="none" stroke="#fff6c6" stroke-width="5" opacity="0"/>
+<g transform="translate(0 -13)">
+<path d="M-37-31h9v5h6v6h6v6h32v-6h6v-6h6v-5h9v50h-7v7h-60v-7h-7z" fill="#ffbb67" />
+<path d="M-24-3h7V8h-7zM17-3h7V8h-7zM-4 7h8v5h-8zM-10 12h6v4h-6zM4 12h6v4H4z" fill="#15141c" />
+<path d="M-24-3h7v8h-7zM17-3h7v8h-7z" fill="#ffbb67" class="eyelids" opacity="0"/>
+</g>
+<text x="0" y="42" text-anchor="middle" letter-spacing="2" fill="#ffbb67" font-size="26" font-weight="800">AGENT</text>
+<circle cx="-66" cy="-66" r="3" fill="#ffbb67"/>
+</g>
+</g>
+</g>
+</g>
+<g transform="matrix(1 .525 -1 .525 600 322)">
+<rect x="-39" y="111" width="78" height="78" fill="#080d13" stroke="#212d31" stroke-width="1"/>
+</g>
+<g transform="matrix(1 .525 -1 .525 600 318)">
+<rect x="-39" y="111" width="78" height="78" fill="#080d13" stroke="#45412f" stroke-width="1"/>
+</g>
+<g transform="matrix(1 .525 -1 .525 600 314)">
+<rect x="-39" y="111" width="78" height="78" fill="#080d13" stroke="#212d31" stroke-width="1"/>
+</g>
+<g transform="matrix(1 .525 -1 .525 600 310)">
+<rect x="-39" y="111" width="78" height="78" fill="#080d13" stroke="#45412f" stroke-width="1"/>
+</g>
+<g transform="matrix(1 .525 -1 .525 600 308)">
+<g transform="translate(0 150)">
+<g transform="translate(0 0)">
+<g transform="rotate(0)">
+<use href="#pins0"/>
+</g>
+<g transform="rotate(90)">
+<use href="#pins0"/>
+</g>
+<g transform="rotate(180)">
+<use href="#pins0"/>
+</g>
+<g transform="rotate(270)">
+<use href="#pins0"/>
+</g>
+<g transform="rotate(0)">
+<use href="#pins1"/>
+</g>
+<g transform="rotate(90)">
+<use href="#pins1"/>
+</g>
+<g transform="rotate(180)">
+<use href="#pins1"/>
+</g>
+<g transform="rotate(270)">
+<use href="#pins1"/>
+</g>
+<g transform="rotate(0)">
+<use href="#pins2"/>
+</g>
+<g transform="rotate(90)">
+<use href="#pins2"/>
+</g>
+<g transform="rotate(180)">
+<use href="#pins2"/>
+</g>
+<g transform="rotate(270)">
+<use href="#pins2"/>
+</g>
+<g transform="rotate(0)">
+<use href="#pins3"/>
+</g>
+<g transform="rotate(90)">
+<use href="#pins3"/>
+</g>
+<g transform="rotate(180)">
+<use href="#pins3"/>
+</g>
+<g transform="rotate(270)">
+<use href="#pins3"/>
+</g>
+<g transform="rotate(0)">
+<use href="#pins4"/>
+</g>
+<g transform="rotate(90)">
+<use href="#pins4"/>
+</g>
+<g transform="rotate(180)">
+<use href="#pins4"/>
+</g>
+<g transform="rotate(270)">
+<use href="#pins4"/>
+</g>
+<g transform="rotate(0)">
+<use href="#pins5"/>
+</g>
+<g transform="rotate(90)">
+<use href="#pins5"/>
+</g>
+<g transform="rotate(180)">
+<use href="#pins5"/>
+</g>
+<g transform="rotate(270)">
+<use href="#pins5"/>
+</g>
+<rect x="-39" y="-39" width="78" height="78" fill="#12171b" stroke="#ffbb67" stroke-width="1.7"/>
+<rect x="-33" y="-33" width="66" height="66" fill="#202731" stroke="#856d56" stroke-width="1"/>
+<rect x="-27" y="-27" width="54" height="54" fill="url(#die)" stroke="#ffbb67" stroke-width="1"/>
+<rect class="active" style="--at:2.82s" x="-37" y="-37" width="74" height="74" fill="none" stroke="#ffefb5" stroke-width="4" opacity="0"/>
+<text x="0" y="7" text-anchor="middle" fill="#ffbb67" font-size="20" font-weight="700">MCP</text>
+<circle cx="-33" cy="-33" r="3" fill="#ffbb67"/>
+</g>
+</g>
+</g>
+<g transform="matrix(1 .525 -1 .525 600 322)">
+<rect x="111" y="-39" width="78" height="78" fill="#080d13" stroke="#212d31" stroke-width="1"/>
+</g>
+<g transform="matrix(1 .525 -1 .525 600 318)">
+<rect x="111" y="-39" width="78" height="78" fill="#080d13" stroke="#45412f" stroke-width="1"/>
+</g>
+<g transform="matrix(1 .525 -1 .525 600 314)">
+<rect x="111" y="-39" width="78" height="78" fill="#080d13" stroke="#212d31" stroke-width="1"/>
+</g>
+<g transform="matrix(1 .525 -1 .525 600 310)">
+<rect x="111" y="-39" width="78" height="78" fill="#080d13" stroke="#45412f" stroke-width="1"/>
+</g>
+<g transform="matrix(1 .525 -1 .525 600 308)">
+<g transform="translate(150 0)">
+<g transform="translate(0 0)">
+<g transform="rotate(0)">
+<use href="#pins0"/>
+</g>
+<g transform="rotate(90)">
+<use href="#pins0"/>
+</g>
+<g transform="rotate(180)">
+<use href="#pins0"/>
+</g>
+<g transform="rotate(270)">
+<use href="#pins0"/>
+</g>
+<g transform="rotate(0)">
+<use href="#pins1"/>
+</g>
+<g transform="rotate(90)">
+<use href="#pins1"/>
+</g>
+<g transform="rotate(180)">
+<use href="#pins1"/>
+</g>
+<g transform="rotate(270)">
+<use href="#pins1"/>
+</g>
+<g transform="rotate(0)">
+<use href="#pins2"/>
+</g>
+<g transform="rotate(90)">
+<use href="#pins2"/>
+</g>
+<g transform="rotate(180)">
+<use href="#pins2"/>
+</g>
+<g transform="rotate(270)">
+<use href="#pins2"/>
+</g>
+<g transform="rotate(0)">
+<use href="#pins3"/>
+</g>
+<g transform="rotate(90)">
+<use href="#pins3"/>
+</g>
+<g transform="rotate(180)">
+<use href="#pins3"/>
+</g>
+<g transform="rotate(270)">
+<use href="#pins3"/>
+</g>
+<g transform="rotate(0)">
+<use href="#pins4"/>
+</g>
+<g transform="rotate(90)">
+<use href="#pins4"/>
+</g>
+<g transform="rotate(180)">
+<use href="#pins4"/>
+</g>
+<g transform="rotate(270)">
+<use href="#pins4"/>
+</g>
+<g transform="rotate(0)">
+<use href="#pins5"/>
+</g>
+<g transform="rotate(90)">
+<use href="#pins5"/>
+</g>
+<g transform="rotate(180)">
+<use href="#pins5"/>
+</g>
+<g transform="rotate(270)">
+<use href="#pins5"/>
+</g>
+<rect x="-39" y="-39" width="78" height="78" fill="#12171b" stroke="#ffbb67" stroke-width="1.7"/>
+<rect x="-33" y="-33" width="66" height="66" fill="#202731" stroke="#856d56" stroke-width="1"/>
+<rect x="-27" y="-27" width="54" height="54" fill="url(#die)" stroke="#ffbb67" stroke-width="1"/>
+<rect class="active" style="--at:3.74s" x="-37" y="-37" width="74" height="74" fill="none" stroke="#ffefb5" stroke-width="4" opacity="0"/>
+<text x="0" y="7" text-anchor="middle" fill="#ffbb67" font-size="20" font-weight="700">EVAL</text>
+<circle cx="-33" cy="-33" r="3" fill="#ffbb67"/>
+</g>
+</g>
+</g>
+<text class="component" x="45" y="101" text-anchor="start" letter-spacing="2" fill="#96e3dd" font-size="34" font-weight="700">MEMORY</text>
+<text class="caption" x="45" y="142" text-anchor="start" fill="#ecdfce" font-size="24" font-weight="500">Recall prior facts</text>
+<text class="caption" x="45" y="174" text-anchor="start" fill="#ecdfce" font-size="24" font-weight="500">from Redis.</text>
+<path d="M298 89h15L374 212H400" fill="none" stroke="#96e3dd" stroke-width="1.75" />
+<path class="signal" style="--at:0.63s" d="M298 89h15L374 212H400" fill="none" stroke="#fff6c6" stroke-width="4" opacity="0"/>
+<circle cx="400" cy="212" r="5" fill="#96e3dd"/>
+<rect x="295" y="86" width="6" height="6" fill="#96e3dd"/>
+<text class="component" x="1155" y="101" text-anchor="end" letter-spacing="2" fill="#96e3dd" font-size="34" font-weight="700">CONTEXT</text>
+<text class="caption" x="1155" y="142" text-anchor="end" fill="#ecdfce" font-size="24" font-weight="500">Select evidence</text>
+<text class="caption" x="1155" y="174" text-anchor="end" fill="#ecdfce" font-size="24" font-weight="500">for the prompt.</text>
+<path d="M897 89h-10L826 212H800" fill="none" stroke="#96e3dd" stroke-width="1.75" />
+<path class="signal" style="--at:1.43s" d="M897 89h-10L826 212H800" fill="none" stroke="#fff6c6" stroke-width="4" opacity="0"/>
+<circle cx="800" cy="212" r="5" fill="#96e3dd"/>
+<rect x="894" y="86" width="6" height="6" fill="#96e3dd"/>
+<text class="component" x="45" y="476" text-anchor="start" letter-spacing="2" fill="#ffbb67" font-size="34" font-weight="700">TOOLS</text>
+<text class="caption" x="45" y="517" text-anchor="start" fill="#ecdfce" font-size="24" font-weight="500">Call a tool, then</text>
+<text class="caption" x="45" y="549" text-anchor="start" fill="#ecdfce" font-size="24" font-weight="500">inspect its result.</text>
+<path d="M285 464h28L362 387H388" fill="none" stroke="#ffbb67" stroke-width="1.75" />
+<path class="signal out" style="--at:3.11s" d="M285 464h28L362 387H388" fill="none" stroke="#fff6c6" stroke-width="4" opacity="0"/>
+<circle cx="388" cy="387" r="5" fill="#ffbb67"/>
+<rect x="282" y="461" width="6" height="6" fill="#ffbb67"/>
+<text class="component" x="1155" y="476" text-anchor="end" letter-spacing="2" fill="#ffbb67" font-size="34" font-weight="700">EVALS</text>
+<text class="caption" x="1155" y="517" text-anchor="end" fill="#ecdfce" font-size="24" font-weight="500">Check traces against</text>
+<text class="caption" x="1155" y="549" text-anchor="end" fill="#ecdfce" font-size="24" font-weight="500">reference answers.</text>
+<path d="M915 464h-28L838 387H812" fill="none" stroke="#ffbb67" stroke-width="1.75" />
+<path class="signal out" style="--at:4.03s" d="M915 464h-28L838 387H812" fill="none" stroke="#fff6c6" stroke-width="4" opacity="0"/>
+<circle cx="812" cy="387" r="5" fill="#ffbb67"/>
+<rect x="912" y="461" width="6" height="6" fill="#ffbb67"/>
+<g id="cat-inside" transform="translate(1020 556) rotate(-6 67 43)" aria-label="Cat Inside">
+  <path fill="#112129" d="M3 48C5 14 72 -3 114 13C151 27 127 72 68 77C28 81 2 68 3 48Z"/>
+  <path fill="#89dbd5" d="M13 33C36 1 136 -6 134 35C133 52 114 65 94 70C113 63 128 49 128 36C128 4 45 6 13 33Z"/>
+  <g transform="translate(30 20) skewX(-8)">
+    <path fill="#ffb763" d="M0 4L8 10H18L26 4V21L21 26H5L0 21Z"/>
+    <path fill="#192027" d="M5 14H9V18H5ZM17 16H23V18H17ZM11 19H15L13 22Z"/>
+    <path fill="none" stroke="#f8e9ce" stroke-width="5.5" d="M48 13C46 10 43 9 40 9C29 9 29 26 40 26Q45 26 48 22M66 10V28M66 17.5A7 8.5 0 1 1 52 17.5A7 8.5 0 1 1 66 17.5M76 3V21Q76 26 82 25M71 11H83"/>
+    <text x="15" y="46" font-family="Arial,Helvetica,sans-serif" font-weight="bold" font-size="21" letter-spacing=".6" fill="#94e4de">inside</text>
+  </g>
+  <path d="M96 70C61 84 3 76 6 48C7 35 26 33 23 46Q22 51 17 50" fill="none" stroke="#ffba64" stroke-width="6" stroke-linecap="round"/>
+  <path d="M5 56l6-2M10 64l5-5M19 70l3-6" fill="none" stroke="#ba542a" stroke-width="4"/>
+  <path d="M122 62h7m-3.5 0v7m5 0v-7l3.5 4 3.5-4v7" stroke="#89dbd5" stroke-width="1.5" fill="none"/>
+</g>
+<path d="M13 20h14m-7 -7v14" fill="none" stroke="#8199a5" stroke-width="1.5" />
+<path d="M13 632h14m-7 -7v14" fill="none" stroke="#8199a5" stroke-width="1.5" />
+<path d="M1173 20h14m-7 -7v14" fill="none" stroke="#8199a5" stroke-width="1.5" />
+<path d="M1173 632h14m-7 -7v14" fill="none" stroke="#8199a5" stroke-width="1.5" />
+</g>
+</svg>

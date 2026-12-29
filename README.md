@@ -1,171 +1,98 @@
-<div align="center">
-  <img src="assets/hero-banner.svg" alt="Harsh Dayal - Kaos599" width="100%">
-  <br/>
-<div align="center">
-  <img height="200" src="https://media.tenor.com/xEFoZaAo2dMAAAAi/club-penguin-dance.gif"  />
-</div>
-  <a href="mailto:harshdayal13@gmail.com" style="text-decoration:none">
-    <img src="assets/badge-email.svg" alt="Email"/>
-  </a>
-  <a href="https://medium.com/@dayal700007" style="text-decoration:none">
-    <img src="assets/badge-medium.svg" alt="Medium" />
-  </a>
-  <a href="https://harshdayal.dev" style="text-decoration:none">
-    <img src="assets/badge-portfolio.svg" alt="Portfolio" />
-  </a>
-</div>
+# [<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-banner.svg#still"><img src="assets/hero-banner.svg" alt="Harsh Dayal · Kaos599" width="100%"></picture>](https://harshdayal.dev)
 
-<br/>
+I’m **Harsh Dayal**. I build AI agents and Android apps.
 
-<!-- Plain-text about — always visible even without SVG rendering -->
-<div align="center">
-  <strong>Harsh Dayal</strong> · Kaos599<br/>
-  <strong>AI Engineer</strong> · building multi-agent systems, RAG pipelines, and LLM evals at <strong>Spectatr AI</strong><br/>
-  LangGraph · MCP · vector memory · LangSmith observability<br/>
-  <em>Google GenAI Exchange Hackathon Winner</em><br/>
-</div>
+<p align="center">
+  <a href="https://harshdayal.dev/minimal"><img src="assets/badge-portfolio.svg" alt="Portfolio" width="102" height="44"></a>&emsp;<a href="mailto:harshdayal13@gmail.com"><img src="assets/badge-email.svg" alt="Email" width="70" height="44"></a>&emsp;<a href="https://medium.com/@dayal700007"><img src="assets/badge-medium.svg" alt="Medium" width="80" height="44"></a>
+</p>
 
-<br/>
+## Why did the agent do that?
 
-<div align="center">
-  <img src="assets/divider-system-core.svg" width="100%">
-</div>
+“I already told you that.” My favorite bug report for an AI tutor. Did it forget, did the answer get cut from the prompt, or did a tool return stale data? Once I find out, that conversation becomes a test.
 
-<div align="center">
-  <img src="assets/about-agentic.svg" alt="Kaos AI Terminal" width="100%">
-</div>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/agent-board.svg#still"><img src="assets/agent-board.svg" alt="An agent motherboard with a Cat Inside sticker. Memory recalls facts, context selects evidence, tools return results, and evaluations check the agent’s work." width="100%"></picture>
 
-<br/>
+## Things I’ve built
 
-<div align="center">
-  <img src="assets/divider-skill-map.svg" width="100%">
-</div>
+[<img align="right" src="assets/card-maglev.svg" alt="" width="75">**Maglev**](https://github.com/Kaos599/Maglev) · Android<br>
+One app for videos, files, and torrents. No guessing which download button is real.
 
-<div align="center">
-  <img src="assets/vitruvian-kaos.svg" alt="Kaos Skills Map" width="100%">
-</div>
+[<img align="right" src="assets/card-seven-kingdoms.svg" alt="" width="75">**Seven Kingdoms Android**](https://github.com/Kaos599/seven-kingdoms-android) · Android<br>
+A native port of the 1997 strategy game with touch controls. Run an empire with the thumb you use to doomscroll.
 
-<br/>
+[<img align="right" src="assets/card-cascade.svg" alt="" width="75">**Cascade**](https://github.com/Kaos599/Cascade-GenAI-Powered-Study-Companion) · Gemini<br>
+A study planner that adapts to how you learn. Winner of the 2024 Google GenAI Exchange Hackathon.
 
-<div align="center">
-  <img src="assets/divider-core-stack.svg" width="100%">
-</div>
+[<img align="right" src="assets/card-synctax.svg" alt="" width="75">**Synctax**](https://github.com/Kaos599/Synctax) · TypeScript<br>
+Sync MCP servers, skills, and permissions across AI tools. Change one file for a change.
 
-<div align="center">
-  <img alt="Kaos Core Stack Architecture" src="assets/core-stack.svg" width="100%">
-</div>
+[<img align="right" src="assets/card-professional-skills.svg" alt="" width="75">**Professional Skills**](https://github.com/Kaos599/professional-skills) · Claude Code & Codex<br>
+Three writing skills for researching, drafting, and editing technical posts. One has the thankless job of deleting fluff.
 
-<br/>
+[<img align="right" src="assets/card-deep-ass-research.svg" alt="" width="75">**Deep-Ass Research**](https://github.com/Kaos599/Deep-Ass-Research) · Obsidian<br>
+Agents try to disprove each claim before saving your notes. Reviewer 2 on demand.
 
-<div align="center">
-  <img src="assets/divider-projects.svg" width="100%">
-</div>
+[<img align="right" src="assets/card-faraday.svg" alt="" width="75">**Faraday**](https://github.com/Kaos599/Faraday-Web-Researcher-Agent) · LangGraph<br>
+A research agent that picks its tools, compares sources, and writes a report.
 
-<div align="center">
-  <a href="https://github.com/Kaos599/Cascade">
-    <img src="assets/card-cascade.svg" alt="Cascade" width="100%">
-  </a>
-  <br/>
-  <a href="https://github.com/Kaos599/Faraday-Web-Researcher-Agent">
-    <img src="assets/card-faraday.svg" alt="Faraday" width="100%">
-  </a>
-  <br/>
-  <a href="https://github.com/Kaos599/Apollo-Synthetic-Data-Generator">
-    <img src="assets/card-apollo.svg" alt="Apollo" width="100%">
-  </a>
-  <br/>
-  <a href="https://github.com/Kaos599/Applied-Numerical-Methods">
-    <img src="assets/card-numerate.svg" alt="Numerate" width="100%">
-  </a>
-  <br/>
-  <a href="https://github.com/Kaos599/Synctax">
-    <img src="assets/card-synctax.svg" alt="Synctax" width="100%">
-  </a>
-  <br/>
-  <a href="https://github.com/Kaos599/Deep-Ass-Research">
-    <img src="assets/card-deep-ass-research.svg" alt="Deep-Ass-Research" width="100%">
-  </a>
-  <br/><br/>
-  <a href="https://github.com/Kaos599?tab=repositories" style="text-decoration:none">
-    <img src="assets/badge-repos.svg" alt="View All Repositories" />
-  </a>
-</div>
+[<img align="right" src="assets/card-numerate.svg" alt="" width="75">**Numerate**](https://github.com/Kaos599/Applied-Numerical-Methods) · Python<br>
+I wrote a numerical methods visualizer to study for a final. This was technically studying.
 
-<br/>
+[All repositories](https://github.com/Kaos599?tab=repositories) · [Project briefs](https://harshdayal.dev/minimal/work)
 
-<div align="center">
-  <img src="assets/divider-manifesto.svg" width="100%">
-</div>
+## Things I’ve written
 
-### // The Build Philosophy
+<p>
+  <a href="https://harshdayal.dev/minimal/blog/ai-memory-architectures"><img align="right" width="110" src="assets/articles/ai-memory-architectures.webp" alt=""><strong>How chatbots remember you</strong></a><br>
+  What makes it back into the prompt after a long conversation?<br clear="right">
+</p>
 
-The tools I can't stop thinking about share one property: they make you feel something before they explain themselves. The interface communicates intent. The system has a point of view. The experience is inseparable from the function.
+<p>
+  <a href="https://harshdayal.dev/minimal/blog/portfolio-rebalance-antigravity"><img align="right" width="110" src="assets/articles/portfolio-rebalance-antigravity.webp" alt=""><strong>Rebalancing my portfolio with Antigravity</strong></a><br>
+  Turning a pile of statements into a portfolio I could actually inspect.<br clear="right">
+</p>
 
-Most software solves the problem and calls it done. I want the version that also makes you go *oh, this was built by someone who cares about me as a user.*
+<p>
+  <a href="https://harshdayal.dev/minimal/blog/better-deep-research"><img align="right" width="110" src="assets/articles/better-deep-research.webp" alt=""><strong>Why I built my own deep research tool</strong></a><br>
+  I gave four research tools the same question. Then I built a fifth.<br clear="right">
+</p>
 
-That means different things depending on what I'm building:
+<p>
+  <a href="https://harshdayal.dev/minimal/blog/context-injection-blind-spots"><img align="right" width="110" src="assets/articles/context-injection-blind-spots.webp" alt=""><strong>Why AI personas break character</strong></a><br>
+  What happens when the conversation outlasts the prompt.<br clear="right">
+</p>
 
-| If it's an **agent system** | It shouldn't just work; it should be legible. You should be able to watch it think. State transitions, memory writes, tool calls. LangGraph makes the architecture *the product*. |
-| :--- | :--- |
-| If it's an **ML model** | The loss curve is aesthetic. Watching a model learn to separate signal from noise is one of the most satisfying things I know. I care about what the architecture is doing at every layer, not just the final metric. |
-| If it's an **interface** | The terminal is enough canvas. Dense information, monospace type, a palette that doesn't apologize. If it looks like a cockpit, it probably works like one. |
-| If it's a **backend** | It should be invisible in the right way. No drama, no surprises, fast enough that the frontend never has to apologize for it. MCP protocol, FastAPI. Tools that stay out of the way. |
+<p>
+  <a href="https://harshdayal.dev/minimal/blog/perplexity-tasks"><img align="right" width="110" src="assets/articles/perplexity-tasks.webp" alt=""><strong>My morning reading routine with Perplexity</strong></a><br>
+  Four scheduled searches for news, papers, and system design.<br clear="right">
+</p>
 
-The constraint I keep coming back to: **a beautiful thing that doesn't solve the problem is art. A solution that's ugly is a missed opportunity.** I want both, every time.
+<p>
+  <a href="https://harshdayal.dev/minimal/blog/unleashing-cascade"><img align="right" width="110" src="assets/articles/unleashing-cascade.webp" alt=""><strong>Building Cascade, a study companion</strong></a><br>
+  How two students taught a study planner to adapt to its user.<br clear="right">
+</p>
 
----
+## GitHub activity
 
-### ∞ The Eternal Curiosity Problem
+<!-- activity -->
+[<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/activity.svg#still"><img src="assets/activity.svg" alt="8,758 contributions from 28 Dec 2025 to 29 Dec 2026. 278 this week. Current streak of 105 weeks. Longest streak of 105 weeks. 2,056 stars and 125 forks across 70 public repositories. I’ve opened 1,273 public pull requests and 80 public issues. Languages by bytes, excluding forks. TypeScript 35.1%, Kotlin 19.5%, Rust 17.3%, Python 12.6%, TLA 7.4%, Jupyter Notebook 4.8%, JavaScript 1.5%, Other 1.8%." width="100%"></picture>](https://github.com/Kaos599?tab=overview)
 
-I have a condition. It starts with one question: *why does attention scale like this?* Three hours later I'm reading a 1976 paper on Byzantine fault tolerance wondering if distributed consensus has anything useful to say about multi-agent routing. (It does.)
+**8,758 contributions** · 28 Dec 2025 – 29 Dec 2026 · **278** this week
+<!-- /activity -->
 
-Some rabbit holes I've genuinely gone down: why transformers work when the theoretical guarantees are so weak · whether human memory consolidation during sleep maps to agent memory architectures · what makes a color palette *actually* good · the geometry of high-dimensional vector spaces and why cosine similarity is weirder than it looks.
+[Play Snake](https://github.com/Kaos599/Kaos599/raw/refs/heads/main/snake.html)
 
-> *"The test of a first-rate intelligence is the ability to hold two opposed ideas in mind at the same time and still retain the ability to function."* - F. Scott Fitzgerald, unknowingly describing debugging at 2am.
+Download the HTML file, open it in your browser, and eat my contributions before Ball Bro sits on the keyboard.
 
-<br/>
+<details>
+<summary>Read the incident report for the missing mouse</summary>
 
-<div align="center">
-  <img src="assets/divider-telemetry.svg" width="100%">
-</div>
+Filed by **Ball Bro**, head of mouse operations.
 
-### System Telemetry
+> I watched the mouse disappear into a black hole and come out on another screen. Harsh insists this is called “a second monitor.”
 
-<div align="center">
-  <table border="0" cellpadding="0" cellspacing="0">
-    <tr>
-      <td align="center">
-        <a href="https://github.com/Kaos599">
-          <img src="https://streak-stats.demolab.com?user=Kaos599&theme=tokyonight&hide_border=true&border_radius=4&mode=weekly" alt="GitHub Streak" width="380" />
-        </a>
-      </td>
-      <td align="center">
-        <a href="https://github.com/Kaos599">
-          <img src="https://github-readme-stats-five-delta-16.vercel.app/api?username=Kaos599&show_icons=true&theme=tokyonight&hide_border=true&border_radius=4" alt="GitHub Stats" width="380" />
-        </a>
-      </td>
-    </tr>
-    <tr>
-      <td colspan="2" align="center">
-        <br/>
-        <img src="https://github-readme-stats-five-delta-16.vercel.app/api/top-langs/?username=Kaos599&layout=compact&theme=tokyonight&hide_border=true&border_radius=4" alt="Top Languages" width="380" />
-      </td>
-    </tr>
-  </table>
-</div>
+Closed as working as designed. Reopened by walking across the keyboard.
 
-<br/>
+</details>
 
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Kaos599/Kaos599/output/snake.svg?palette=github-dark">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Kaos599/Kaos599/output/snake.svg">
-    <img alt="github contribution grid snake animation" src="https://raw.githubusercontent.com/Kaos599/Kaos599/output/snake.svg">
-  </picture>
-</div>
-
-<br/>
-
-<div align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Courier+New&color=ec4899&size=16&center=true&vCenter=true&width=600&height=40&lines=Structured+Kaos+System+Online;Waiting+for+next+input...;END_OF_TRANSMISSION" alt="Typing SVG" />
-</div>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/night-shift.svg#still"><img src="assets/night-shift.svg" alt="After hours, the mouse pointer reappears beside a glowing CRT and a sleeping Ball Bro." width="100%"></picture>

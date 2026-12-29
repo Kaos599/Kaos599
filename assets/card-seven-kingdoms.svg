@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 96" width="144" height="96" role="img" aria-labelledby="title desc">
+  <title id="title">Seven Kingdoms Android</title>
+  <desc id="desc">An amber castle with a mint pennant.</desc>
+  <defs>
+    <pattern id="dither" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path fill="#0c0d10" d="M0 0h3v3H0zM3 3h3v3H3z"/>
+    </pattern>
+    <radialGradient id="glow">
+      <stop stop-color="#865337"/><stop offset="1" stop-color="#19191b"/>
+    </radialGradient>
+  </defs>
+  <rect width="144" height="96" fill="url(#glow)"/>
+  <rect width="144" height="96" fill="url(#dither)"/>
+  <path d="M8 19V8h11m106 80h11V77" stroke="#ba9162" stroke-width="2" fill="none"/>
+  <g shape-rendering="crispEdges">
+    <g transform="translate(24 12) scale(4)">
+      <path fill="#231c20" d="M1 5h6v4h2V4h6v5h2V5h6v12H1z"/>
+      <path fill="#e58c49" d="M2 9h20v7H2zM9 4h6v8H9z"/>
+      <path fill="#ffcd83" d="M1 6h2v1h1V6h1v1h1V6h2v3H7v7H2V9H1zm15 0h2v1h1V6h1v1h1V6h2v3h-1v7h-5V9h-1zM8 4h8v2H8zM11 0h1v4h-1z"/>
+      <path fill="#8ce2ce" d="M12 0h6v1h-2v1h2v1h-6z"/>
+      <path fill="#302029" d="M4 10h1v3H4zm15 0h1v3h-1zM11 7h2v2h-2zm-1 6h1v-1h2v1h1v3h-4z"/>
+      <path fill="#a85a37" d="M0 16h24v1H0z"/>
+    </g>
+  </g>
+</svg>

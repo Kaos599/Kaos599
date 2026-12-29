@@ -1,37 +1,28 @@
-<svg fill="none" viewBox="0 0 800 160" width="800" height="160" xmlns="http://www.w3.org/2000/svg">
-  <style>
-    @keyframes card-glow {
-      0%, 100% { opacity: 0.05; }
-      50% { opacity: 0.12; }
-    }
-  </style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 96" width="144" height="96" role="img" aria-labelledby="title desc">
+  <title id="title">Synctax</title>
+  <desc id="desc">Three stacked layers, with matching settings on each.</desc>
   <defs>
+    <pattern id="dither" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path fill="#0c0d10" d="M0 0h3v3H0zM3 3h3v3H3z"/>
+    </pattern>
     <radialGradient id="glow">
-      <stop offset="0%" stop-color="#3fb950" stop-opacity="0.1"/>
-      <stop offset="100%" stop-color="#3fb950" stop-opacity="0"/>
+      <stop stop-color="#865337"/><stop offset="1" stop-color="#19191b"/>
     </radialGradient>
   </defs>
-  <!-- Background -->
-  <rect width="800" height="160" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
-  <!-- Left accent bar -->
-  <rect x="0" y="0" width="3" height="160" rx="1.5" fill="#3fb950"/>
-  <!-- Title -->
-  <text x="24" y="32" font-size="18" font-weight="bold" font-family="'Courier New', monospace">
-    <tspan fill="#58a6ff">Synctax </tspan><tspan fill="#ec4899">::</tspan><tspan fill="#58a6ff"> Universal Config Sync</tspan>
-  </text>
-  <!-- Badge -->
-  <rect x="24" y="42" width="92" height="22" rx="4" fill="#0f1a12" stroke="#3fb950" stroke-width="1"/>
-  <text x="70" y="57" text-anchor="middle" font-size="11" fill="#3fb950" font-family="'Courier New', monospace">NPM PUBLISHED</text>
-  <!-- Description -->
-  <text x="24" y="82" font-size="11" fill="#8b949e" font-family="'Courier New', monospace">One master config for MCP servers, agents, skills</text>
-  <text x="24" y="98" font-size="11" fill="#8b949e" font-family="'Courier New', monospace">and permissions — pushed to 9 AI clients at once.</text>
-  <!-- Tags -->
-  <rect x="24" y="112" width="86" height="22" rx="11" fill="none" stroke="#ec4899" stroke-opacity="0.4"/>
-  <text x="67" y="127" text-anchor="middle" font-size="10" fill="#ec4899" font-family="'Courier New', monospace">TypeScript</text>
-  <rect x="118" y="112" width="44" height="22" rx="11" fill="none" stroke="#ec4899" stroke-opacity="0.4"/>
-  <text x="140" y="127" text-anchor="middle" font-size="10" fill="#ec4899" font-family="'Courier New', monospace">CLI</text>
-  <rect x="170" y="112" width="44" height="22" rx="11" fill="none" stroke="#ec4899" stroke-opacity="0.4"/>
-  <text x="192" y="127" text-anchor="middle" font-size="10" fill="#ec4899" font-family="'Courier New', monospace">MCP</text>
-  <!-- Ambient glow -->
-  <circle cx="750" cy="130" r="80" fill="url(#glow)" style="animation: card-glow 4s ease-in-out infinite"/>
+  <rect width="144" height="96" fill="url(#glow)"/>
+  <rect width="144" height="96" fill="url(#dither)"/>
+  <path d="M8 19V8h11m106 80h11V77" stroke="#ba9162" stroke-width="2" fill="none"/>
+  <g shape-rendering="crispEdges">
+    <g transform="translate(24 12) scale(4)">
+    <path fill="#ffdb91" d="M11 0h2v1H11ZM9 1h2v1H9ZM13 1h2v1H13ZM7 2h2v1H7ZM15 2h2v1H15ZM5 3h2v1H5ZM17 3h2v1H17ZM3 4h2v1H3ZM19 4h2v1H19ZM1 5h2v1H1ZM21 5h2v1H21ZM4 6h2v1H4ZM18 6h2v1H18ZM8 7h2v1H8ZM14 7h2v1H14ZM10 8h4v1H10Z"/>
+    <path fill="#ffedca" d="M11 1h2v1H11ZM9 2h6v1H9ZM7 3h10v1H7ZM5 4h4v1H5ZM13 4h6v1H13ZM3 5h4v1H3ZM15 5h6v1H15ZM6 6h4v1H6ZM12 6h6v1H12ZM10 7h4v1H10ZM2 9h2v1H2ZM20 9h2v1H20Z"/>
+    <path fill="#ffb657" d="M9 4h4v1H9ZM7 5h8v1H7ZM2 6h2v1H2ZM10 6h2v1H10ZM20 6h2v1H20ZM6 7h2v1H6ZM16 7h2v1H16ZM8 8h2v1H8ZM14 8h2v1H14ZM10 9h4v1H10ZM2 12h2v1H2ZM21 12h2v1H21ZM0 13h6v1H0ZM18 13h6v1H18ZM4 14h4v1H4ZM16 14h4v1H16ZM6 15h12v1H6ZM10 16h4v1H10Z"/>
+    <path fill="#e88136" d="M4 7h2v1H4ZM18 7h2v1H18ZM6 8h2v1H6ZM16 8h2v1H16ZM8 9h2v1H8ZM14 9h2v1H14ZM11 10h2v1H11ZM2 14h2v1H2ZM20 14h2v1H20ZM4 15h2v1H4ZM18 15h2v1H18ZM7 16h2v1H7ZM15 16h2v1H15ZM10 17h4v1H10Z"/>
+    <path fill="#b3cbd1" d="M2 8h2v1H2ZM20 8h2v1H20ZM0 9h2v1H0ZM4 9h2v1H4ZM18 9h2v1H18ZM22 9h2v1H22ZM7 10h2v1H7ZM15 10h2v1H15ZM10 11h4v1H10Z"/>
+    <path fill="#748f9a" d="M2 10h2v1H2ZM20 10h2v1H20ZM6 11h2v1H6ZM14 11h1v1H14ZM16 11h3v1H16ZM8 12h3v1H8ZM15 12h2v1H15ZM10 13h4v1H10Z"/>
+    <path fill="#dbe2dc" d="M4 10h3v1H4ZM17 10h3v1H17ZM8 11h2v1H8ZM15 11h1v1H15ZM11 12h4v1H11Z"/>
+    <path fill="#425364" d="M4 11h2v1H4ZM19 11h2v1H19ZM6 12h2v1H6ZM17 12h2v1H17ZM8 13h2v1H8ZM14 13h2v1H14ZM10 14h4v1H10Z"/>
+    <path fill="#9a492c" d="M9 16h1v1H9ZM14 16h1v1H14Z"/>
+    </g>
+  </g>
 </svg>

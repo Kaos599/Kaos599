@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 96" width="144" height="96" role="img" aria-labelledby="title desc">
+  <title id="title">Professional Skills</title>
+  <desc id="desc">A manuscript and a sharpened pencil.</desc>
+  <defs>
+    <pattern id="dither" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path fill="#0c0d10" d="M0 0h3v3H0zM3 3h3v3H3z"/>
+    </pattern>
+    <radialGradient id="glow">
+      <stop stop-color="#865337"/><stop offset="1" stop-color="#19191b"/>
+    </radialGradient>
+  </defs>
+  <rect width="144" height="96" fill="url(#glow)"/>
+  <rect width="144" height="96" fill="url(#dither)"/>
+  <path d="M8 19V8h11m106 80h11V77" stroke="#ba9162" stroke-width="2" fill="none"/>
+  <g shape-rendering="crispEdges">
+    <g transform="translate(24 12) scale(4)">
+      <path fill="#ab5b35" d="M3 3h14v14H3z"/>
+      <path fill="#ffda9b" d="M5 1h10v3h3v11H5z"/>
+      <path fill="#e79456" d="M15 1h1v1h1v1h1v2h-3z"/>
+      <path fill="#674033" d="M7 4h6v1H7zm0 3h8v1H7zm0 3h5v1H7zm0 2h3v1H7z"/>
+      <g transform="translate(21 4) rotate(40)">
+        <path fill="#241b20" d="M-1 0h6v13H3v2H1v-2h-2z"/>
+        <path fill="#8ce2ce" d="M0 2h4v9H0z"/>
+        <path fill="#ee865d" d="M0 0h4v2H0z"/>
+        <path fill="#ffebbf" d="M0 11h4v1H3v2H1v-2H0z"/>
+      </g>
+    </g>
+  </g>
+</svg>

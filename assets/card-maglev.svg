@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 96" width="144" height="96" role="img" aria-labelledby="title desc">
+  <title id="title">Maglev</title>
+  <desc id="desc">A bullet train with a glowing headlight.</desc>
+  <defs>
+    <pattern id="dither" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path fill="#0c0d10" d="M0 0h3v3H0zM3 3h3v3H3z"/>
+    </pattern>
+    <radialGradient id="glow">
+      <stop stop-color="#865337"/><stop offset="1" stop-color="#19191b"/>
+    </radialGradient>
+  </defs>
+  <rect width="144" height="96" fill="url(#glow)"/>
+  <rect width="144" height="96" fill="url(#dither)"/>
+  <path d="M8 19V8h11m106 80h11V77" stroke="#ba9162" stroke-width="2" fill="none"/>
+  <g shape-rendering="crispEdges">
+    <g transform="translate(14 22) scale(4)">
+    <path fill="#ffedca" d="M5 0h14v1H5ZM19 1h2v1H19ZM21 2h2v1H21ZM23 3h1v1H23ZM24 4h1v1H24ZM25 5h1v1H25ZM26 6h1v1H26ZM27 7h1v1H27ZM24 8h4v1H24Z"/>
+    <path fill="#b3cbd1" d="M3 1h2v1H3ZM2 4h1v1H2ZM2 5h1v1H2ZM2 6h1v1H2ZM2 7h1v1H2Z"/>
+    <path fill="#dbe2dc" d="M5 1h14v1H5ZM3 2h18v1H3ZM3 3h1v1H3ZM13 3h4v1H13ZM22 3h1v1H22ZM3 4h1v1H3ZM13 4h4v1H13ZM3 5h1v1H3ZM13 5h4v1H13ZM24 5h1v1H24ZM3 6h23v1H3Z"/>
+    <path fill="#1b1413" d="M4 3h9v1H4ZM17 3h5v1H17ZM4 4h2v1H4ZM10 4h3v1H10ZM17 4h2v1H17ZM22 4h2v1H22ZM4 5h9v1H4ZM17 5h7v1H17Z"/>
+    <path fill="#425364" d="M6 4h1v1H6ZM9 4h1v1H9ZM19 4h1v1H19ZM5 9h22v1H5Z"/>
+    <path fill="#748f9a" d="M7 4h2v1H7ZM20 4h2v1H20ZM3 10h22v1H3Z"/>
+    <path fill="#ffb657" d="M3 7h23v1H3ZM0 12h29v1H0Z"/>
+    <path fill="#ffdb91" d="M26 7h1v1H26ZM1 11h2v1H1ZM9 11h2v1H9ZM19 11h2v1H19Z"/>
+    <path fill="#e88136" d="M3 8h1v1H3ZM7 8h9v1H7ZM20 8h4v1H20Z"/>
+    <path fill="#9a492c" d="M4 8h3v1H4ZM16 8h4v1H16Z"/>
+    </g>
+  </g>
+</svg>
