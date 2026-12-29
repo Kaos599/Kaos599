@@ -55,13 +55,13 @@
     <circle cx="35" cy="534" r="4"/><circle cx="57" cy="534" r="4"/><circle cx="46" cy="559" r="4"/>
   </g>
 <!-- activity -->
-<desc id="desc">8,758 contributions from 28 Dec 2025 to 29 Dec 2026. 278 this week. Current streak of 105 weeks. Longest streak of 105 weeks. 2,056 stars and 125 forks across 70 public repositories. I’ve opened 1,273 public pull requests and 80 public issues.</desc>
-<text x="30" y="83" class="score">8,758</text>
-<text x="324" y="83" class="score">278</text>
+<desc id="desc">8,759 contributions from 28 Dec 2025 to 29 Dec 2026. 279 this week. Current streak of 105 weeks. Longest streak of 105 weeks. 2,057 stars and 125 forks across 70 public repositories. I’ve opened 1,273 public pull requests and 80 public issues.</desc>
+<text x="30" y="83" class="score">8,759</text>
+<text x="324" y="83" class="score">279</text>
 <text x="548" y="83" class="score">105</text>
 <text x="790" y="83" class="score">105</text>
 <text x="272" y="408" class="count" text-anchor="end">70</text>
-<text x="272" y="483" class="count" text-anchor="end">2,056</text>
+<text x="272" y="483" class="count" text-anchor="end">2,057</text>
 <text x="272" y="558" class="count" text-anchor="end">125</text>
 <rect x="30" y="305" width="14" height="14" fill="#302b2b"/>
 <text x="51" y="319">0</text>
@@ -454,35 +454,35 @@
 <rect x="967" y="135" width="15" height="15" fill="#ffe59d"/>
 <rect x="967" y="153" width="15" height="15" fill="#ffe59d"/>
 <rect x="967" y="171" width="15" height="15" fill="#e27b32"/>
-<rect x="350.00" y="397" width="222.27" height="20" fill="#ffc579"/>
+<rect x="350.00" y="397" width="222.02" height="20" fill="#ffc579"/>
 <rect x="350" y="442" width="13" height="13" fill="#ffc579"/>
 <text x="373" y="456">TypeScript</text>
-<text x="650" y="456" fill="#ffc579" text-anchor="end">35.1%</text>
-<rect x="572.27" y="397" width="123.61" height="20" fill="#94d3c8"/>
+<text x="650" y="456" fill="#ffc579" text-anchor="end">35.0%</text>
+<rect x="572.02" y="397" width="123.47" height="20" fill="#94d3c8"/>
 <rect x="350" y="477" width="13" height="13" fill="#94d3c8"/>
 <text x="373" y="491">Kotlin</text>
 <text x="650" y="491" fill="#94d3c8" text-anchor="end">19.5%</text>
-<rect x="695.88" y="397" width="109.68" height="20" fill="#ed8957"/>
+<rect x="695.49" y="397" width="109.55" height="20" fill="#ed8957"/>
 <rect x="350" y="512" width="13" height="13" fill="#ed8957"/>
 <text x="373" y="526">Rust</text>
 <text x="650" y="526" fill="#ed8957" text-anchor="end">17.3%</text>
-<rect x="805.56" y="397" width="80.17" height="20" fill="#c1a7ef"/>
+<rect x="805.04" y="397" width="80.62" height="20" fill="#c1a7ef"/>
 <rect x="350" y="547" width="13" height="13" fill="#c1a7ef"/>
 <text x="373" y="561">Python</text>
-<text x="650" y="561" fill="#c1a7ef" text-anchor="end">12.6%</text>
-<rect x="885.73" y="397" width="47.00" height="20" fill="#d8dc82"/>
+<text x="650" y="561" fill="#c1a7ef" text-anchor="end">12.7%</text>
+<rect x="885.66" y="397" width="46.95" height="20" fill="#d8dc82"/>
 <rect x="684" y="442" width="13" height="13" fill="#d8dc82"/>
 <text x="707" y="456">TLA</text>
 <text x="984" y="456" fill="#d8dc82" text-anchor="end">7.4%</text>
-<rect x="932.73" y="397" width="30.18" height="20" fill="#7fb2eb"/>
+<rect x="932.61" y="397" width="30.14" height="20" fill="#7fb2eb"/>
 <rect x="684" y="477" width="13" height="13" fill="#7fb2eb"/>
 <text x="707" y="491">Jupyter Notebook</text>
 <text x="984" y="491" fill="#7fb2eb" text-anchor="end">4.8%</text>
-<rect x="962.91" y="397" width="9.58" height="20" fill="#f6a7b3"/>
+<rect x="962.75" y="397" width="9.57" height="20" fill="#f6a7b3"/>
 <rect x="684" y="512" width="13" height="13" fill="#f6a7b3"/>
 <text x="707" y="526">JavaScript</text>
 <text x="984" y="526" fill="#f6a7b3" text-anchor="end">1.5%</text>
-<rect x="972.49" y="397" width="11.51" height="20" fill="#ab9990"/>
+<rect x="972.32" y="397" width="11.68" height="20" fill="#ab9990"/>
 <rect x="684" y="547" width="13" height="13" fill="#ab9990"/>
 <text x="707" y="561">Other</text>
 <text x="984" y="561" fill="#ab9990" text-anchor="end">1.8%</text>

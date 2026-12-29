@@ -75,9 +75,9 @@ I wrote a numerical methods visualizer to study for a final. This was technicall
 ## GitHub activity
 
 <!-- activity -->
-[<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/activity.svg#still"><img src="assets/activity.svg" alt="8,758 contributions from 28 Dec 2025 to 29 Dec 2026. 278 this week. Current streak of 105 weeks. Longest streak of 105 weeks. 2,056 stars and 125 forks across 70 public repositories. I’ve opened 1,273 public pull requests and 80 public issues. Languages by bytes, excluding forks. TypeScript 35.1%, Kotlin 19.5%, Rust 17.3%, Python 12.6%, TLA 7.4%, Jupyter Notebook 4.8%, JavaScript 1.5%, Other 1.8%." width="100%"></picture>](https://github.com/Kaos599?tab=overview)
+[<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/activity.svg#still"><img src="assets/activity.svg" alt="8,759 contributions from 28 Dec 2025 to 29 Dec 2026. 279 this week. Current streak of 105 weeks. Longest streak of 105 weeks. 2,057 stars and 125 forks across 70 public repositories. I’ve opened 1,273 public pull requests and 80 public issues. Languages by bytes, excluding forks. TypeScript 35.0%, Kotlin 19.5%, Rust 17.3%, Python 12.7%, TLA 7.4%, Jupyter Notebook 4.8%, JavaScript 1.5%, Other 1.8%." width="100%"></picture>](https://github.com/Kaos599?tab=overview)
 
-**8,758 contributions** · 28 Dec 2025 – 29 Dec 2026 · **278** this week
+**8,759 contributions** · 28 Dec 2025 – 29 Dec 2026 · **279** this week
 <!-- /activity -->
 
 [Play Snake](https://github.com/Kaos599/Kaos599/raw/refs/heads/main/snake.html)
