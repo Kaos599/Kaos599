@@ -159,46 +159,62 @@ def streaks(history):
     return current, best, counts[-1]
 
 
-def snake_path(grid):
-    """Round the turns at each week's peak and keep the segments one pixel cell apart."""
-    y = 196
-    path = ['M-12 196']
-    # The head runs for half of a 13-second cycle. Track horizontal progress
-    # by distance along the actual path, including time spent moving vertically.
-    extra = 0
-    stops = [(0, 0)]
-    for week in range(53):
-        values = grid[week*7:week*7+7]
-        if not max(values):
-            continue
-        target = 142 + 18*values.index(max(values))
-        if y == target:
-            continue
-        x = 39 + 18*week
-        bend = 6 if target > y else -6
-        path.append(f'H{x-6}Q{x} {y} {x} {y+bend}V{target-bend}Q{x} {target} {x+6} {target}')
-        # Each rounded corner replaces 12 straight pixels with a 9.74 px curve.
-        before = x + 12 - 6
-        stops.append((before + extra, before))
-        extra += abs(target-y) - 4.52
-        stops.append((before + 12 + extra, before + 12))
-        y = target
-    length = 1052 + extra
-    delay = round(14 * 6500 / length, 2)
-    timing = [(round(50*distance/length, 3), dx) for distance, dx in stops]
-    return ' '.join(path) + ' H1040', delay, timing + [(50, 1052)]
+def snake_route(start, count):
+    """Visit each real date once, winding through three interlocking bands."""
+    # The outside weeks may be incomplete. Enter on the first real day and
+    # leave on the last, using only the 51 full weeks for the switchbacks.
+    yield from range(start, 7)
+    for band in range(3):
+        weeks = range(51, 0, -1) if band == 1 else range(1, 52)
+        for week in weeks:
+            # Adjacent columns share the row where the snake turns. Stagger
+            # the pairs at the top and bottom so every turn has a neighbor.
+            top = (1, 0, 2, 1, 1, 0, 0, 2, 1, 0)[(week//2) % 10]
+            bottom = (4, 5, 6, 4, 5, 5, 6, 5, 4)[((week-1)//2) % 9]
+            rows = (range(bottom, 7), range(top+1, bottom), range(top+1))[band]
+            for row in reversed(rows) if week % 2 else rows:
+                yield 7*week + row
+    yield from range(52*7, start+count)
 
 
-def snake_style(grid):
-    """Move the dark grid away just behind the snake, then hold the complete year."""
-    route, lag, timing = snake_path(grid)
-    frames = [f'  {percent}% {{transform:translateX({x}px)}}' for percent, x in timing]
-    return '\n'.join([
-        '<style>', f'.snake {{offset-path:path("{route}"); --lag:{lag}ms}}',
-        '@keyframes uncover {', *frames,
-        '  91% {transform:translateX(1052px)}',
-        '  91.1%, 100% {transform:translateX(0)}', '}', '</style>'
-    ])
+def snake_trace(start, count):
+    """Use one centerline for the head and a square-ended, stepped SVG mask."""
+    points = [(38.5 + 18*(i//7), 142.5 + 18*(i%7)) for i in snake_route(start, count)]
+    # Three off-grid steps at either end let the snake enter and exit cleanly.
+    x, y = points[0]
+    commands = [f'M{x-54} {y}', f'H{x}']
+    for nx, ny in points[1:]:
+        commands.append(f'H{nx}' if y == ny else f'V{ny}')
+        x, y = nx, ny
+    commands.append(f'H{x+54}')
+    path = ' '.join(commands)
+    # Outline only real days, including partial weeks at either end.
+    first_y = 135 + 18*start
+    last_y = 135 + 18*(start + count - 52*7)
+    steps = len(points) - 1 + 6
+    length = steps * 18
+    # Each hop takes 45 ms. The last quarter of every cycle holds the full year.
+    return f"""<path fill="url(#ghosts)" d="M31 {first_y}H49V135H985V{last_y}H967V261H31Z"/>
+<mask id="trail" maskUnits="userSpaceOnUse" x="30" y="134" width="954" height="125">
+  <path d="{path}" fill="none" stroke="white" stroke-width="17" stroke-linecap="square"/>
+</mask>
+<style>
+  #still {{ --cycle:{steps*60}ms }}
+  .snake {{ offset-path:path("{path}") }}
+  @media (prefers-reduced-motion:no-preference) {{
+    @supports (offset-path:path("M0 0H1")) {{
+      .days {{ mask:url(#trail) }}
+      #trail path {{
+        stroke-dasharray:{length};
+        animation: visit var(--cycle) steps({steps}, end) infinite;
+      }}
+      @keyframes visit {{
+        0% {{ stroke-dashoffset:{length} }}
+        75%,100% {{ stroke-dashoffset:0 }}
+      }}
+    }}
+  }}
+</style>"""
 
 
 def language_shares(languages):
@@ -255,6 +271,7 @@ def snapshot(days, history, stats):
         x = 30 + 95*i
         parts.append(f'<rect x="{x}" y="305" width="14" height="14" fill="{color}"/>')
         parts.append(f'<text x="{x+21}" y="319">{label}{"+" if label else ""}</text>')
+    cells = []
     for i, (day, count) in enumerate(days, offset):
         grid[i] = count
         week, row = divmod(i, 7)
@@ -262,9 +279,9 @@ def snapshot(days, history, stats):
         if day.day == 1 and week <= 50:
             parts.append(f'<text x="{x}" y="280">{day:%b}</text>')
         color = COLORS[bisect_right(RANGES, count)]
-        parts.append(f'<rect x="{x}" y="{135+18*row}" width="15" height="15" fill="{color}"/>')
+        cells.append(f'<rect x="{x}" y="{135+18*row}" width="15" height="15" fill="{color}"/>')
     parts.extend(language_chart(shares))
-    parts.append(snake_style(grid))
+    parts.extend(['<g class="days">', *cells, '</g>', snake_trace(offset, len(days))])
     legend = ', '.join(f'{name} {percentage(share)}' for name, share in shares)
     alt = escape(f'{summary} {account} Languages by bytes, excluding forks. {legend}.')
     text = (

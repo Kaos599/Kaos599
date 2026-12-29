@@ -35,7 +35,7 @@ class RefreshActivity(unittest.TestCase):
         self.assertTrue(text.startswith('Introduction\n') and text.endswith('\nFooter'))
         self.assertIn("1,001 contributions", art)
         self.assertEqual((art, text), (activity.replace_block(art, graphic), activity.replace_block(text, body)))
-        cells = ElementTree.fromstring(art).findall('rect[@width="15"]')
+        cells = ElementTree.fromstring(art).findall('.//g[@class="days"]/rect')
         self.assertEqual(len(cells), 367)
         self.assertEqual(cells[0].get('fill'), activity.COLORS[-1])
         self.assertEqual(cells[7].get('fill'), activity.COLORS[1])

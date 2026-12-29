@@ -96,30 +96,29 @@ class EngineTests(unittest.TestCase):
                 run()
             self.assertIn('999 contributions', (root/'README.md').read_text())
 
-    def test_snake_turns_follow_the_calendar_even_after_refresh(self):
-        path, delay, _ = activity.snake_path(([0]*6+[1]+[1]+[0]*6)*26+[0]*7)
-        self.assertIn('Q39 196', path)
-        self.assertIn('Q39 250', path)
-        self.assertIn('Q57 142', path)
-        self.assertLess(delay, 23)
-        straight, slower, _ = activity.snake_path([0]*371)
-        self.assertNotIn('Q', straight)
-        self.assertGreater(slower, delay)
+    def test_route_visits_each_calendar_cell_once_without_diagonal_jumps(self):
+        for start in range(7):
+            for count in range(365, 372-start):
+                with self.subTest(start=start, count=count):
+                    route = list(activity.snake_route(start, count))
+                    self.assertEqual(sorted(route), list(range(start, start+count)))
+                    self.assertEqual(route[0], start)
+                    self.assertEqual(route[-1], start+count-1)
+                    for a, b in zip(route, route[1:]):
+                        self.assertEqual(abs(a//7-b//7) + abs(a%7-b%7), 1)
 
-    def test_reveal_tracks_the_snake_and_preserves_full_grid_without_motion(self):
-        for grid in ([0]*371, ([1]+[0]*12+[1])*26+[0]*7, [7]*371):
-            path, lag, stops = activity.snake_path(grid)
-            self.assertEqual(stops[0], (0, 0))
-            self.assertEqual(stops[-1], (50, 1052))
-            self.assertTrue(all(x <= y and a < b for (a,x),(b,y) in zip(stops,stops[1:])))
-            self.assertIn('H1040',path)
-            self.assertGreater(lag,0)
-            self.assertLessEqual(lag * 7, 650)
+    def test_head_and_reveal_share_one_route_and_one_step_per_day(self):
         days, _ = activity.parse_calendar(calendar())
-        art, _, _ = activity.snapshot(days,days,activity.aggregate(PAGES))
-        self.assertIn('@keyframes uncover',art)
-        self.assertIn('translateX(1052px)',art)
-        self.assertEqual(len(ET.fromstring('<svg>'+art+'</svg>').findall('rect[@width="15"]')),367)
+        art, _, _ = activity.snapshot(days, days, activity.aggregate(PAGES))
+        svg = ET.fromstring('<svg>'+art+'</svg>')
+        mask = svg.find('.//mask/path')
+        self.assertIsNotNone(mask)
+        self.assertIn('offset-path:path("'+mask.get('d')+'")', art)
+        self.assertIn('steps(372, end)', art)
+        self.assertEqual(len(svg.findall('.//g[@class="days"]/rect')),367)
+        self.assertNotIn('uncover',art)
+        # Tuesday ends the fixture year. Leave the last four positions empty.
+        self.assertIn('H985V189H967', svg.find('path[@fill="url(#ghosts)"]').get('d'))
 
     def test_changed_calendar_keeps_text_chart_and_playable_grid_in_sync(self):
         days, _ = activity.parse_calendar(calendar())
@@ -131,6 +130,5 @@ class EngineTests(unittest.TestCase):
         self.assertIn("27 this week", text)
         self.assertIn("27 this week", art)
         self.assertEqual(sum(grid), 1028)
-        self.assertIn(activity.snake_style(grid), art)
-        self.assertNotIn(activity.snake_style(grid), old_svg)
+        self.assertEqual(art.split('<mask')[1], old_svg.split('<mask')[1])
         self.assertIn('fill="'+activity.COLORS[4]+'"', art)
