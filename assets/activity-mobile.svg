@@ -51,13 +51,13 @@
   </g>
   <g id="still">
 <!-- activity -->
-<desc id="desc">8,762 contributions from 28 Dec 2025 to 29 Dec 2026. 282 this week. Current streak of 105 weeks. Longest streak of 105 weeks. 2,056 stars and 125 forks across 70 public repositories. I’ve opened 1,275 public pull requests and 80 public issues.</desc>
+<desc id="desc">8,762 contributions from 28 Dec 2025 to 29 Dec 2026. 282 this week. Current streak of 105 weeks. Longest streak of 105 weeks. 2,057 stars and 125 forks across 70 public repositories. I’ve opened 1,275 public pull requests and 80 public issues.</desc>
 <text x="22" y="82" class="score">8,762</text>
 <text x="277" y="82" class="score">282</text>
 <text x="22" y="172" class="score">105</text>
 <text x="277" y="172" class="score">105</text>
 <text x="91" y="386" class="count" text-anchor="middle">70</text>
-<text x="256" y="386" class="count" text-anchor="middle">2,056</text>
+<text x="256" y="386" class="count" text-anchor="middle">2,057</text>
 <text x="421" y="386" class="count" text-anchor="middle">125</text>
 <rect x="22" y="294" width="14" height="14" fill="#302b2b"/>
 <text x="41" y="308">0</text>
@@ -95,7 +95,7 @@
 <g transform="translate(22 741.05) scale(1.35)" fill="#7fb2eb" aria-hidden="true"><path d="M1 10Q12-6 23 10Q12 3 1 10Zm0 4q11 16 22 0-11 7-22 0Z"/><circle cx="4" cy="3" r="2.2"/><circle cx="20" cy="2" r="1.6"/><circle cx="6" cy="22" r="2"/></g>
 <text x="69" y="764">Jupyter Notebook</text>
 <text x="490" y="764" fill="#7fb2eb" text-anchor="end">4.8%</text>
-<rect x="474.31" y="467" width="7.06" height="20" fill="#f6a7b3"/>
+<rect x="474.32" y="467" width="7.06" height="20" fill="#f6a7b3"/>
 <g transform="translate(22 787.05) scale(1.35)" fill="#f6a7b3" aria-hidden="true"><rect width="24" height="24" rx="3"/><path fill="#121216" d="M8 8h3v9q0 7-9 3l1-3q5 3 5 0z"/><path d="M21 10q-6-3-6 1 0 2 3 3 6 2 2 5-3 2-7-1" fill="none" stroke="#121216" stroke-width="2.7"/></g>
 <text x="69" y="810">JavaScript</text>
 <text x="490" y="810" fill="#f6a7b3" text-anchor="end">1.5%</text>
