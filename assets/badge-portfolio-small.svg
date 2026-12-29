@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="84" height="44" viewBox="0 0 84 44" role="img" aria-labelledby="title">
+  <title id="title">Portfolio</title>
+  <path d="M1 6h5V2h72v4h5v32h-5v4H6v-4H1Z" fill="#17171a" stroke="#936539" stroke-width="1.5"/>
+  <text x="42" text-anchor="middle" y="27" fill="#fff2d9" font-family="Menlo,Consolas,monospace" font-size="13" font-weight="bold">Portfolio</text>
+</svg>

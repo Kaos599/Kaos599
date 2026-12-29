@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="54" height="44" viewBox="0 0 54 44" role="img" aria-labelledby="title">
+  <title id="title">Email</title>
+  <path d="M1 6h5V2h42v4h5v32h-5v4H6v-4H1Z" fill="#17171a" stroke="#936539" stroke-width="1.5"/>
+  <text x="27" text-anchor="middle" y="27" fill="#fff2d9" font-family="Menlo,Consolas,monospace" font-size="13" font-weight="bold">Email</text>
+</svg>

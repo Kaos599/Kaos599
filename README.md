@@ -3,7 +3,7 @@
 I’m **Harsh Dayal**. I’m obsessed with the engineering behind products that look beautiful and feel effortless to use. That’s how I ended up benchmarking a black hole in a README.
 
 <p align="center">
-  <a href="https://harshdayal.dev/minimal"><img src="assets/badge-portfolio.svg" alt="Portfolio" width="102" height="44"></a>&emsp;<a href="mailto:harshdayal13@gmail.com"><img src="assets/badge-email.svg" alt="Email" width="70" height="44"></a>&emsp;<a href="https://medium.com/@dayal700007"><img src="assets/badge-medium.svg" alt="Medium" width="80" height="44"></a>
+  <a href="https://harshdayal.dev/minimal"><picture><source media="(max-width: 374px)" srcset="assets/badge-portfolio-small.svg"><img src="assets/badge-portfolio.svg" alt="Portfolio" height="44"></picture></a>&emsp;<a href="mailto:harshdayal13@gmail.com"><picture><source media="(max-width: 374px)" srcset="assets/badge-email-small.svg"><img src="assets/badge-email.svg" alt="Email" height="44"></picture></a>&emsp;<a href="https://medium.com/@dayal700007"><picture><source media="(max-width: 374px)" srcset="assets/badge-medium-small.svg"><img src="assets/badge-medium.svg" alt="Medium" height="44"></picture></a>
 </p>
 
 ## How I picture an AI agent
