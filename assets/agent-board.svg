@@ -80,17 +80,17 @@
   .led { transform-box:fill-box; transform-origin:center; animation:lamp 6s var(--at) ease-in-out infinite both }
   .led.next { animation-delay:calc(var(--at) + .12s) }
   .active { animation:active 6s var(--at) ease-in-out infinite both }
-  @keyframes lamp { 0%,14%,100% { opacity:.5 } 5% { opacity:1; transform:scale(1.6) } 14% { transform:scale(1) } }
+  @keyframes lamp { 0%,14%,100% { opacity:.5 } 5% { opacity:1; transform:scale(1.6) } 14% { transform:scale(1); animation-timing-function:step-end } }
   @keyframes packet {
     0% { stroke-dashoffset:var(--start); opacity:0 }
     1%,7% { opacity:1 }
-    9%,100% { stroke-dashoffset:var(--end); opacity:0 }
+    9%,100% { stroke-dashoffset:var(--end); opacity:0; animation-timing-function:step-end }
   }
-  @keyframes active { 0%,15%,100% { opacity:0 } 5% { opacity:.96 } }
+  @keyframes active { 0%,15%,100% { opacity:0 } 5% { opacity:.96 } 15% { animation-timing-function:step-end } }
 }
 </style>
 <g id="still">
-<rect x="0" y="0" width="1200" height="652" fill="#0a0e13"/>
+<pattern id="base" patternUnits="userSpaceOnUse" width="1200" height="652"><rect x="0" y="0" width="1200" height="652" fill="#0a0e13"/>
 <path d="M1 1H1200M1 21H1200M1 41H1200M1 61H1200M1 81H1200M1 101H1200M1 121H1200M1 141H1200M1 161H1200M1 181H1200M1 201H1200M1 221H1200M1 241H1200M1 261H1200M1 281H1200M1 301H1200M1 321H1200M1 341H1200M1 361H1200M1 381H1200M1 401H1200M1 421H1200M1 441H1200M1 461H1200M1 481H1200M1 501H1200M1 521H1200M1 541H1200M1 561H1200M1 581H1200M1 601H1200M1 621H1200M1 641H1200" stroke="#2c3a42" stroke-width="2" stroke-linecap="round" stroke-dasharray=".01 19.99"/>
 <path d="M60 333L600 50 1140 333 600 618Z" fill="none" stroke="#3f5259" stroke-width="1.5" stroke-dasharray="6 9"/>
 <g transform="translate(600 346)">
@@ -111,6 +111,8 @@
 <g transform="translate(600 327)">
 <path d="M-446 0L0 234.15 446 0V-5L0 229.15 -446 -5Z" fill="#203133"/>
 </g>
+</pattern>
+<rect x="0" y="0" width="1200" height="652" fill="url(#base)"/>
 <g transform="matrix(1 .525 -1 .525 600 322)">
 <rect x="-223" y="-223" width="446" height="446" fill="url(#pcb)" stroke="#96e3dd" stroke-width="2"/>
 <rect x="-217" y="-217" width="434" height="434" fill="none" stroke="#6f9185" stroke-width="1"/>

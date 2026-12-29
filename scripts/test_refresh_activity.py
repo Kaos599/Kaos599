@@ -1,5 +1,6 @@
 """Offline checks for the public profile's activity refresh."""
 
+import re
 import unittest
 from datetime import date, timedelta
 from pathlib import Path
@@ -35,11 +36,17 @@ class RefreshActivity(unittest.TestCase):
         self.assertTrue(text.startswith('Introduction\n') and text.endswith('\nFooter'))
         self.assertIn("1,001 contributions", art)
         self.assertEqual((art, text), (activity.replace_block(art, graphic), activity.replace_block(text, body)))
-        cells = ElementTree.fromstring(art).findall('.//g[@class="days"]/rect')
-        self.assertEqual(len(cells), 367)
-        self.assertEqual(cells[0].get('fill'), activity.COLORS[-1])
-        self.assertEqual(cells[7].get('fill'), activity.COLORS[1])
-        self.assertEqual(cells[0].get('y'), cells[7].get('y'))
+        paths = ElementTree.fromstring(art).findall('.//g[@class="days"]/path')
+        cells = {}
+        for path in paths:
+            for x, y in re.findall(r'M(\d+) (\d+)h15v15h-15Z', path.get('d')):
+                self.assertNotIn((int(x), int(y)), cells)
+                cells[int(x), int(y)] = path.get('fill')
+        self.assertEqual(len(cells), len(days))
+        for i, (_, count) in enumerate(days):
+            col, row = divmod(i, 7)
+            level = sum(count >= cutoff for cutoff in activity.RANGES)
+            self.assertEqual(cells[31 + 18*col, 135 + 18*row], activity.COLORS[level])
 
     def test_invalid_calendar_never_replaces_snapshot(self):
         page = calendar()

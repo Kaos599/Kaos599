@@ -184,10 +184,15 @@ def snake_trace(start, count):
     # Three off-grid steps at either end let the snake enter and exit cleanly.
     x, y = points[0]
     commands = [f'M{x-54} {y}', f'H{x}']
-    for nx, ny in points[1:]:
-        commands.append(f'H{nx}' if y == ny else f'V{ny}')
-        x, y = nx, ny
-    commands.append(f'H{x+54}')
+    last_x, last_y = points[-1]
+    for nx, ny in points[1:] + [(last_x+54, last_y)]:
+        command = f'H{nx}' if y == ny else f'V{ny}'
+        # Combine straight hops without changing path length or the reveal clock.
+        if command[0] == commands[-1][0]:
+            commands[-1] = command
+        else:
+            commands.append(command)
+        y = ny
     path = ' '.join(commands)
     # Outline only real days, including partial weeks at either end.
     first_y = 135 + 18*start
@@ -196,7 +201,7 @@ def snake_trace(start, count):
     length = steps * 18
     # Each hop takes 45 ms. The last quarter of every cycle holds the full year.
     return f"""<path fill="url(#ghosts)" d="M31 {first_y}H49V135H985V{last_y}H967V261H31Z"/>
-<mask id="trail" maskUnits="userSpaceOnUse" x="30" y="134" width="954" height="125">
+<mask id="trail" mask-type="alpha" maskUnits="userSpaceOnUse" x="30" y="134" width="954" height="125">
   <path d="{path}" fill="none" stroke="white" stroke-width="17" stroke-linecap="square"/>
 </mask>
 <style>
@@ -283,7 +288,7 @@ def snapshot(days, history, stats, compact=False):
         x, y = (22 + 77*i, 308) if compact else (30 + 95*i, 319)
         parts.append(f'<rect x="{x}" y="{y-14}" width="14" height="14" fill="{color}"/>')
         parts.append(f'<text x="{x+19}" y="{y}">{label}{"+" if label else ""}</text>')
-    cells = []
+    cells = {color: [] for color in COLORS}
     for i, (day, count) in enumerate(days, offset):
         grid[i] = count
         week, row = divmod(i, 7)
@@ -291,11 +296,15 @@ def snapshot(days, history, stats, compact=False):
         if not compact and day.day == 1 and week <= 50:
             parts.append(f'<text x="{x}" y="280">{day:%b}</text>')
         color = COLORS[bisect_right(RANGES, count)]
-        cells.append(f'<rect x="{x}" y="{135+18*row}" width="15" height="15" fill="{color}"/>')
+        cells[color].append(f'M{x} {135+18*row}h15v15h-15Z')
     parts.extend(language_chart(shares, compact))
     if compact:
         parts.append('<g transform="translate(7 134) scale(.49)">')
-    parts.extend(['<g class="days">', *cells, '</g>', snake_trace(offset, len(days))])
+    parts.append('<g class="days">')
+    for color, squares in cells.items():
+        if squares:
+            parts.append(f'<path fill="{color}" d="{"".join(squares)}"/>')
+    parts.extend(['</g>', snake_trace(offset, len(days))])
     if compact:
         parts.append('</g>')
     legend = ', '.join(f'{name} {percentage(share)}' for name, share in shares)

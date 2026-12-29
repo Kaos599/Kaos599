@@ -122,6 +122,15 @@ class EngineTests(unittest.TestCase):
                     for a, b in zip(route, route[1:]):
                         self.assertEqual(abs(a//7-b//7) + abs(a%7-b%7), 1)
 
+    def test_trace_combines_straight_runs_even_for_partial_weeks(self):
+        for start in range(7):
+            for count in range(365, 372-start):
+                with self.subTest(start=start, count=count):
+                    art = activity.snake_trace(start, count)
+                    path = ET.fromstring('<svg>'+art+'</svg>').find('mask/path')
+                    self.assertNotRegex(path.get('d'), r'([HV])[0-9.]+ \1')
+                    self.assertIn(f'steps({count+5}, end)', art)
+
     def test_head_and_reveal_share_one_route_and_one_step_per_day(self):
         days, _ = activity.parse_calendar(calendar())
         art, _, _ = activity.snapshot(days, days, activity.aggregate(PAGES))
@@ -130,7 +139,10 @@ class EngineTests(unittest.TestCase):
         self.assertIsNotNone(mask)
         self.assertIn('offset-path:path("'+mask.get('d')+'")', art)
         self.assertIn('steps(372, end)', art)
-        self.assertEqual(len(svg.findall('.//g[@class="days"]/rect')),367)
+        self.assertEqual(svg.find('.//mask').get('mask-type'), 'alpha')
+        paths = svg.findall('.//g[@class="days"]/path')
+        self.assertLessEqual(len(paths), len(activity.COLORS))
+        self.assertEqual(sum(path.get('d').count('M') for path in paths), len(days))
         self.assertNotIn('uncover',art)
         # Tuesday ends the fixture year. Leave the last four positions empty.
         self.assertIn('H985V189H967', svg.find('path[@fill="url(#ghosts)"]').get('d'))
