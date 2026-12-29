@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 84" width="1200" height="210" role="img" aria-labelledby="title desc" shape-rendering="crispEdges">
   <title id="title">The night shift</title>
-  <desc id="desc">The missing mouse pointer has landed on Ball Bro’s desk, between a vintage computer and a sleeping orange tabby. Behind them the city is still awake.</desc>
+  <desc id="desc">The pointer escapes the CRT. Ball Bro wakes, pounces, eats it and falls asleep again as the city glows behind him.</desc>
   <style>
     #still:target * { animation: none }
     @media (prefers-reduced-motion: no-preference) {
@@ -9,10 +9,9 @@
       .sleep { animation: doze 2.24s steps(10) infinite both }
       .sleep.far { animation-delay: .46s }
       .lamp { animation: blink 1.12s steps(1) infinite }
-      .chest { animation: breathe 2.45s ease-in-out infinite; transform-origin: 20px 15px }
+      .chest { animation: breathe 2.45s ease-in-out infinite; transform-origin: 299px 69px }
       .star { animation: fall 10s 3.6s linear infinite both }
       .scan { animation: scan 10s .13s ease-out infinite both }
-      .return { animation: returnPointer 10s .52s infinite both; transform-origin: 250px 52px }
       @keyframes steam {
         0% { opacity:0; transform:translateY(3px) }
         23% { opacity:.9; transform:translate(-1px,0) }
@@ -36,15 +35,80 @@
         5% { opacity:.46 }
         13%,100% { transform:translateY(22px); opacity:0 }
       }
+      .nap, .pounce, .eyes, .bite, .snack, .return, .heart, .reach, .arch, .swish {
+        animation: 10s ease-in-out infinite both;
+      }
+      .nap { animation-name: nap }
+      .pounce { animation-name: hunt }
+      .eyes { animation-name: focus }
+      .bite { animation-name: chomp; transform-origin: 9px 13px }
+      .snack { animation-name: gulp }
+      .return { animation-name: returnPointer; transform-origin: 250px 52px }
+      .heart { animation-name: love; transform-origin: 276px 23px }
+      .arch { animation-name: arch; transform-origin: 319px 69px }
+      .reach { animation-name: reach }
+      .swish { animation-name: flick; transform-origin: 319px 64px }
+      @keyframes nap { 0%,17%,80%,100% { opacity:1 } 20%,76% { opacity:0 } }
+      @keyframes focus {
+        0%,19%,29%,30%,46%,55%,74%,100% { opacity:0 }
+        20%,28%,31%,45%,56%,71% { opacity:1 }
+      }
+      @keyframes hunt {
+        0%,19%,78%,100% { transform:translate(0,0) }
+        23% { transform:translate(-1px,-6px) }
+        29% { transform:translate(-3px,-5px) }
+        34% { transform:translate(-7px,-9px) }
+        40% { transform:translate(2px,1px) }
+        44% { transform:translate(-14px,-11px) }
+        48%,52% { transform:translate(-22px,-1px) }
+        57% { transform:translate(-17px,-6px) }
+        65% { transform:translate(-15px,-4px) }
+        72% { transform:translate(-3px,-7px) }
+        76% { transform:translate(0,1px) }
+      }
+      @keyframes arch {
+        0%,20%,76%,100% { transform:scale(1) }
+        32% { transform:scale(1.04,1.12) }
+        40% { transform:scale(.98,.9) }
+        45% { transform:scale(1.39,1.24) }
+        49%,65% { transform:scale(1.34,1) }
+      }
+      @keyframes reach {
+        0%,36%,76%,100% { transform:translate(0,0) }
+        40% { transform:translate(3px,-1px) }
+        44% { transform:translate(-18px,-6px) }
+        48%,63% { transform:translate(-23px,0) }
+        69% { transform:translate(-12px,-2px) }
+      }
+      @keyframes flick {
+        0%,17%,29%,39%,66%,78%,100% { transform:rotate(0) }
+        22%,35%,59% { transform:rotate(-24deg) }
+        45% { transform:rotate(-52deg) }
+        71% { transform:rotate(-13deg) }
+      }
+      @keyframes chomp {
+        0%,41%,51%,53%,57%,100% { opacity:0; transform:scaleY(0) }
+        44%,49% { opacity:1; transform:scaleY(1) }
+        54%,55% { opacity:1; transform:scaleY(.58) }
+      }
+      @keyframes gulp { 0%,50%,54%,60%,100% { transform:translateY(0) } 52%,56% { transform:translateY(2px) } }
+      @keyframes love {
+        0%,55% { opacity:0; transform:translate(-14px,6px) scale(.3) }
+        59% { opacity:1; transform:translate(-14px,0) scale(1.18) }
+        65% { opacity:1; transform:translate(-12px,-4px) }
+        72%,100% { opacity:0; transform:translate(-9px,-12px) scale(.7) }
+      }
       @keyframes returnPointer {
-        0% { transform:translate(-45px,-21px) scale(0); opacity:0 }
-        6% { transform:translate(-43px,-24px) scale(.66); opacity:1 }
-        9% { transform:translate(-43px,-24px) scale(.66) }
-        15% { transform:translate(-19px,-13px) scale(.92) }
-        20% { transform:translate(4px,-5px) }
-        23% { transform:translate(4px,-5px) }
-        27%,88% { transform:translate(0,0); opacity:1 }
-        93%,100% { transform:translate(0,0) scale(.35); opacity:0 }
+        0%,4% { transform:translate(-45px,-21px) scale(0); opacity:0 }
+        8%,12% { transform:translate(-43px,-24px) scale(.66); opacity:1 }
+        17% { transform:translate(-19px,-21px) scale(.95) }
+        21%,25% { transform:translate(1px,-7px) }
+        30%,33% { transform:translate(-18px,-4px) }
+        36% { transform:translate(-11px,-14px) }
+        40%,44% { transform:translate(-6px,-3px) }
+        47% { transform:translate(-3px,-2px) scale(.85) }
+        49% { transform:translate(1px,3px) scale(.5); opacity:1 }
+        50%,100% { transform:translate(4px,8px) scale(0); opacity:0 }
       }
     }
   </style>
@@ -193,21 +257,55 @@
   <path fill="#595961" d="M173 69h67l4 8h-76z"/>
   <path fill="url(#keys)" d="M173 69h67l4 8h-76z"/>
   <path fill="#e6dfc6" d="M168 77h76v2h-76zM196 75h20v2h-20z"/>
-  <g transform="translate(349 35) scale(-2.4 2.4)">
+  <path fill="#070a10" d="M245 70h102v2H245Z"/>
+  <g class="swish">
+    <path fill="#9c4629" d="M319 62h14v-4h6v-5h10v11h-5v4h-8v2h-17Z"/>
+    <path fill="#ffaf4b" d="M319 62h15v-5h6v-5h8v10h-6v3h-8v2h-15Z"/>
+    <path fill="#c85b2a" d="M327 62h4v5h-4zm9-5h4v7h-4Z"/>
+    <path fill="#ffe5b1" d="M340 52h8v6h-8Z"/>
+  </g>
+  <g class="arch">
     <g class="chest">
-    <path fill="#1b1413" d="M23 0h2v1H23ZM33 0h2v1H33ZM22 1h1v1H22ZM25 1h1v1H25ZM32 1h1v1H32ZM35 1h1v1H35ZM22 2h1v1H22ZM26 2h6v1H26ZM35 2h1v1H35ZM22 3h1v1H22ZM35 3h1v1H35ZM16 4h6v1H16ZM35 4h1v1H35ZM14 5h2v1H14ZM36 5h1v1H36ZM13 6h1v1H13ZM36 6h1v1H36ZM12 7h1v1H12ZM26 7h2v1H26ZM32 7h2v1H32ZM36 7h1v1H36ZM11 8h1v1H11ZM26 8h2v1H26ZM32 8h2v1H32ZM36 8h1v1H36ZM10 9h1v1H10ZM36 9h1v1H36ZM4 10h3v1H4ZM9 10h1v1H9ZM29 10h1v1H29ZM31 10h1v1H31ZM36 10h1v1H36ZM2 11h2v1H2ZM7 11h2v1H7ZM35 11h1v1H35ZM1 12h1v1H1ZM34 12h1v1H34ZM1 13h1v1H1ZM5 13h1v1H5ZM35 13h1v1H35ZM2 14h1v1H2ZM20 14h4v1H20ZM28 14h4v1H28ZM34 14h1v1H34ZM3 15h17v1H3ZM24 15h4v1H24ZM32 15h2v1H32Z"/>
-    <path fill="#ffb657" d="M23 1h1v1H23ZM33 1h1v1H33ZM23 2h1v1H23ZM32 2h1v1H32ZM23 3h1v1H23ZM26 3h1v1H26ZM28 3h2v1H28ZM31 3h1v1H31ZM22 4h2v1H22ZM28 4h2v1H28ZM33 4h2v1H33ZM16 5h1v1H16ZM20 5h1v1H20ZM22 5h14v1H22ZM16 6h1v1H16ZM19 6h2v1H19ZM22 6h14v1H22ZM14 7h2v1H14ZM18 7h8v1H18ZM28 7h4v1H28ZM34 7h2v1H34ZM13 8h13v1H13ZM28 8h4v1H28ZM34 8h2v1H34ZM12 9h14v1H12ZM35 9h1v1H35ZM10 10h11v1H10ZM23 10h3v1H23ZM4 11h1v1H4ZM6 11h1v1H6ZM10 11h11v1H10ZM24 11h3v1H24ZM33 11h1v1H33ZM2 12h3v1H2ZM9 12h10v1H9ZM2 13h1v1H2ZM17 13h1v1H17ZM3 14h10v1H3ZM15 14h1v1H15ZM18 14h1v1H18Z"/>
-    <path fill="#ffdb91" d="M24 1h1v1H24ZM25 2h1v1H25ZM14 6h2v1H14ZM13 7h1v1H13ZM12 8h1v1H12ZM11 9h1v1H11ZM26 9h2v1H26ZM33 9h2v1H33Z"/>
-    <path fill="#e88136" d="M34 1h1v1H34ZM24 2h1v1H24ZM33 2h2v1H33ZM25 3h1v1H25ZM32 3h1v1H32ZM34 3h1v1H34ZM24 4h2v1H24ZM32 4h1v1H32ZM17 5h1v1H17ZM19 5h1v1H19ZM17 6h1v1H17ZM16 7h2v1H16ZM21 10h2v1H21ZM35 10h1v1H35ZM5 11h1v1H5ZM9 11h1v1H9ZM21 11h3v1H21ZM34 11h1v1H34ZM6 12h3v1H6ZM19 12h3v1H19ZM25 12h9v1H25ZM3 13h2v1H3ZM8 13h9v1H8ZM18 13h3v1H18ZM13 14h2v1H13ZM19 14h1v1H19Z"/>
-    <path fill="#ff8262" d="M24 3h1v1H24ZM33 3h1v1H33ZM30 9h1v1H30Z"/>
-    <path fill="#9a492c" d="M27 3h1v1H27ZM30 3h1v1H30ZM26 4h2v1H26ZM30 4h2v1H30ZM18 5h1v1H18ZM21 5h1v1H21ZM18 6h1v1H18ZM21 6h1v1H21ZM5 12h1v1H5ZM6 13h2v1H6ZM25 13h6v1H25Z"/>
-    <path fill="#ffedca" d="M28 9h2v1H28ZM31 9h2v1H31ZM26 10h3v1H26ZM30 10h1v1H30ZM32 10h3v1H32ZM27 11h6v1H27ZM22 12h3v1H22ZM21 13h4v1H21ZM31 13h4v1H31ZM16 14h2v1H16ZM24 14h4v1H24ZM32 14h2v1H32Z"/>
-    <path fill="#ffb657" d="M25 7h10v2H25z"/>
-    <path fill="#301811" d="M25 8h4v1h-4zM31 8h4v1h-4z"/>
+      <path fill="#341d1b" d="M278 44h29v4h7v4h5v5h5v5h3v8h-53V53h4Z"/>
+      <path fill="#ffb657" d="M277 46h29v3h6v4h5v5h5v5h3v5h-51V54h3Z"/>
+      <path fill="#f08a39" d="M285 56h9v6h12v3h19v3h-48v-7h8Z"/>
+      <path fill="#a64926" d="M295 46h4v7h-4zm8 0h4v5h-4zm4 5h4v4h-4zm7 5h3v3h-3Z"/>
+      <path fill="#ffdfa0" d="M285 63h12v3h4v2h-16Z"/>
     </g>
   </g>
+  <g class="reach">
+    <path fill="#d96b31" d="M269 61h29v4h-10v5h-25v-5h6Z"/>
+    <path fill="#ffedca" d="M262 65h12v5h-14v-3h2zm18 0h10v5h-12v-3h2Z"/>
+    <path fill="#e3ad78" d="M264 68h2v2h-2zm18 0h2v2h-2Z"/>
+  </g>
+  <g class="pounce">
+    <g class="snack">
+      <g transform="translate(258 34) scale(2)">
+        <path fill="#301916" d="M1 0h3v1h1v1h1v1h8V2h1V1h1V0h3v7h1v6h-2v2h-3v1H4v-1H2v-2H0V7h1Z"/>
+        <path fill="#ffb657" d="M2 1h2v2h2v1h8V3h2V1h2v7h1v4h-2v2h-3v1H5v-1H3v-2H1V8h1Z"/>
+        <path fill="#ed8251" d="M3 3h1v1h1v2H3zm13 0h1v3h-2V4h1Z"/>
+        <path fill="#a84d29" d="M6 4h2v2H6zm3 0h2v3H9zm3 0h2v2h-2zm5 4h2v1h-2zm-1 2h3v1h-3zM1 8h1v1H1Z"/>
+        <path fill="#ffedca" d="M4 11h3v-1h5v1h3v3h-2v1H6v-1H4Z"/>
+        <path fill="#42201a" d="M3 9h4v1H3zm9 0h4v1h-4zM8 11h3v1H8zm-1 2h2v1H7zm3 0h2v1h-2Z"/>
+        <path fill="#ff8262" d="M8 10h3v1H8Z"/>
+        <path fill="#ffdfa1" d="M-2 11h5v1h-5zm1 2h4v1h-4zm17-2h6v1h-6zm0 2h5v1h-5Z"/>
+        <g class="eyes" opacity="0">
+          <path fill="#26171b" d="M3 7h4v4H3zm9 0h4v4h-4Z"/>
+          <path fill="#fff8ca" d="M3 7h2v2H3zm9 0h2v2h-2Z"/>
+        </g>
+        <g class="bite" opacity="0">
+          <path fill="#321518" d="M6 12h7v3h-1v1H7v-1H6Z"/>
+          <path fill="#ff9682" d="M8 14h3v2H8Z"/>
+          <path fill="#fff5d2" d="M6 12h1v1H6zm6 0h1v1h-1Z"/>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path class="heart" opacity="0" fill="#ff8867" d="M270 18h5v2h2v-2h5v2h2v4h-2v2h-2v2h-2v2h-4v-2h-2v-2h-2v-2h-2v-4h2Z"/>
   <path class="return" d="M250 52v15l4-4 3 7 3-2-3-6h5Z" fill="#ffedca" stroke="#14141a"/>
-  <path class="sleep" d="M252 41h5v1h-1v1h-1v1h-1v1h3v1h-5v-1h1v-1h1v-1h1v-1h-3z" fill="#fff3d5"/>
-  <path class="sleep far" d="M261 31h7v2h-2v2h-2v1h4v2h-7v-2h1v-1h2v-2h-3z" fill="#fff3d5"/>
+  <g class="nap" transform="translate(-5 -3)">
+    <path class="sleep" d="M252 41h5v1h-1v1h-1v1h-1v1h3v1h-5v-1h1v-1h1v-1h1v-1h-3z" fill="#fff3d5"/>
+    <path class="sleep far" d="M261 31h7v2h-2v2h-2v1h4v2h-7v-2h1v-1h2v-2h-3z" fill="#fff3d5"/>
+  </g>
   </g>
 </svg>

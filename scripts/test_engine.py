@@ -85,8 +85,13 @@ class EngineTests(unittest.TestCase):
             self.assertEqual(run(), first)
             self.assertIn('72 public pull requests', first[2])
             self.assertNotIn('Streaks, GitHub stats', first[0])
-            self.assertEqual(first[0].count('src="assets/activity.svg"'), 1)
+            self.assertEqual(first[0].count('src="assets/activity.svg?v='), 1)
             self.assertIn('alt="1,001 contributions', first[0])
+            for name, svg in zip(('activity', 'activity-mobile'), first[2:]):
+                url = activity.chart_url(name, svg)
+                self.assertIn(url+'#still', first[0])
+                self.assertIn(url+'"', first[0])
+                self.assertNotEqual(activity.chart_url(name, svg+' '), url)
             self.assertIn('Longest streak of 2 weeks', first[0])
             self.assertIn('const grid = [1000, 0', first[1])
             for graphic in first[2:]:

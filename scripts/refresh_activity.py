@@ -7,6 +7,7 @@ Run python3 -B -m unittest discover -s scripts to check generation offline.
 import json
 import re
 import subprocess
+import zlib
 from bisect import bisect_right
 from collections import Counter
 from datetime import date, datetime, timedelta, timezone
@@ -310,6 +311,11 @@ def snapshot(days, history, stats, compact=False):
     return '\n'.join(parts), text, grid
 
 
+def chart_url(name, svg):
+    """Give changed artwork a fresh URL while keeping unchanged images cacheable."""
+    return f'assets/{name}.svg?v={zlib.crc32(svg.encode()):08x}'
+
+
 def refresh(root, calendar, pages, past, today):
     """Check all inputs and markers before updating either layout, the README or the game."""
     days, _ = parse_calendar(calendar)
@@ -324,10 +330,14 @@ def refresh(root, calendar, pages, past, today):
     updates = {
         root/'assets/activity.svg': svg,
         root/'assets/activity-mobile.svg': mobile,
-        root/'README.md': md,
         root/'snake.html': game,
     }
     rendered = {path: replace_block(path.read_text(), body) for path, body in updates.items()}
+    for name in ('activity', 'activity-mobile'):
+        relative = f'assets/{name}.svg'
+        md = md.replace(relative, chart_url(name, rendered[root/relative]))
+    readme = root/'README.md'
+    rendered[readme] = replace_block(readme.read_text(), md)
     for path, content in rendered.items():
         path.write_text(content)
 

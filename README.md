@@ -73,7 +73,7 @@ I wrote a numerical methods visualizer to study for a final. This was technicall
 ## GitHub activity
 
 <!-- activity -->
-[<picture><source media="(max-width: 700px) and (prefers-reduced-motion: reduce)" srcset="assets/activity-mobile.svg#still"><source media="(max-width: 700px)" srcset="assets/activity-mobile.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/activity.svg#still"><img src="assets/activity.svg" alt="8,763 contributions from 28 Dec 2025 to 29 Dec 2026. 283 this week. Current streak of 105 weeks. Longest streak of 105 weeks. 2,057 stars and 125 forks across 70 public repositories. I’ve opened 1,275 public pull requests and 80 public issues. Languages by bytes, excluding forks. TypeScript 35.0%, Kotlin 19.5%, Rust 17.3%, Python 12.7%, TLA 7.4%, Jupyter Notebook 4.8%, JavaScript 1.5%, Other 1.8%." width="100%"></picture>](https://github.com/Kaos599?tab=overview)
+[<picture><source media="(max-width: 700px) and (prefers-reduced-motion: reduce)" srcset="assets/activity-mobile.svg?v=1c82da35#still"><source media="(max-width: 700px)" srcset="assets/activity-mobile.svg?v=1c82da35"><source media="(prefers-reduced-motion: reduce)" srcset="assets/activity.svg?v=37591f6f#still"><img src="assets/activity.svg?v=37591f6f" alt="8,763 contributions from 28 Dec 2025 to 29 Dec 2026. 283 this week. Current streak of 105 weeks. Longest streak of 105 weeks. 2,057 stars and 125 forks across 70 public repositories. I’ve opened 1,275 public pull requests and 80 public issues. Languages by bytes, excluding forks. TypeScript 35.0%, Kotlin 19.5%, Rust 17.3%, Python 12.7%, TLA 7.4%, Jupyter Notebook 4.8%, JavaScript 1.5%, Other 1.8%." width="100%"></picture>](https://github.com/Kaos599?tab=overview)
 
 **8,763 contributions** · 28 Dec 2025 – 29 Dec 2026 · **283** this week
 <!-- /activity -->
@@ -93,4 +93,4 @@ Closed as working as designed. Reopened by walking across the keyboard.
 
 </details>
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/night-shift.svg#still"><img src="assets/night-shift.svg" alt="After hours, the mouse pointer reappears beside a glowing CRT and a sleeping Ball Bro." width="100%"></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/night-shift.svg?v=07c0a58c#still"><img src="assets/night-shift.svg?v=07c0a58c" alt="Ball Bro wakes beside the CRT, eats the mouse pointer, then goes back to sleep." width="100%"></picture>

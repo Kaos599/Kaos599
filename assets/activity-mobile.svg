@@ -16,20 +16,27 @@
         }
       }
       .walk { animation: walk var(--cycle) linear infinite }
-      .stride { animation: stride .44s ease-in-out infinite }
-      .paws { animation: step .44s steps(1) infinite }
-      .tail { transform-origin: 10px 10px; animation: wag 1.15s ease-in-out infinite }
+      .stride { animation: stride .32s steps(2) infinite }
+      .near, .far { animation: trot .64s steps(3) infinite }
+      .far { animation-delay: -.32s }
+      .tail { transform-origin: 11px 10px; animation: wag 1.28s ease-in-out infinite }
+      .look { transform-origin: 27px 8px; animation: peek 4.48s steps(1) infinite }
       @keyframes walk {
-        0% { transform:translateX(-76px) }
-        45% { transform:translateX(820px); animation-timing-function:cubic-bezier(.32,.6,.6,1) }
-        51% { transform:translateX(900px) }
-        52% { transform:translateX(900px) scaleX(1) }
-        52.01% { transform:translateX(974px) scaleX(-1) }
-        99%,100% { transform:translateX(-1px) scaleX(-1) }
+        0%,100% { transform:translateX(-86px) }
+        46% { transform:translateX(890px) }
+        48%,50% { transform:translateX(900px) }
+        50.01%,52% { transform:translateX(982px) scaleX(-1) }
+        54% { transform:translateX(972px) scaleX(-1) }
+        99.99% { transform:translateX(-3px) scaleX(-1) }
       }
-      @keyframes stride { 25%,75% { transform:translateY(-2px) } 50% { transform:translateY(0) } }
-      @keyframes step { 25% { transform:translate(1px,-1px) } 50% { transform:translateX(2px) } 75% { transform:translateX(1px) } }
-      @keyframes wag { 50% { transform:rotate(-30deg) } }
+      @keyframes stride { 50% { transform:translateY(-1px) } }
+      @keyframes trot {
+        0%,100% { transform:translateX(2px) }
+        50% { transform:translateX(-2px) }
+        75% { transform:translate(0,-2px) }
+      }
+      @keyframes wag { 0%,100% { transform:rotate(-12deg) } 50% { transform:rotate(16deg) } }
+      @keyframes peek { 49%,96% { transform:scaleY(.28) } 52%,99% { transform:scaleY(1) } }
     }
   </style>
   <rect width="512" height="890" fill="#121216"/>
@@ -515,16 +522,30 @@
       <path stroke="#ff9075" stroke-width="2" d="M20 9h5l3 3m-3-3 3-3"/>
     </g>
     <g class="walk" transform="translate(900)">
-      <g class="stride">
-      <g transform="translate(0 94) scale(2.4)">
-        <path class="tail" fill="#ffb45e" d="M11 8H7V6H5V3H1v2h2v3h2v2h6Z"/>
-        <path class="paws" fill="#ffdfac" d="M9 13h3v3h2v1h-4zm10 0h3v3h2v1h-4z"/>
-        <path fill="#ce6b34" d="M13 12h3v4h2v1h-4zm10 0h2v4h2v1h-4z"/>
-        <path fill="#ffb45e" d="M9 7h2V6h9V1h2v2h5V1h2v5h1v4h-2v2h-3v2H9Z"/>
-        <path fill="#bc552a" d="M12 6h2v3h-2zm4 0h2v4h-2zm7-3h2v2h-2z"/>
-        <path fill="#1b1413" d="M23 6h1v2h-1zm4 0h1v2h-1z"/>
-        <path fill="#ffedcf" d="M23 9h6v2h-6zm-9 4h8v1h-8z"/>
-      </g>
+      <g transform="translate(0 93) scale(2.25)">
+        <g class="far" fill="#d56836">
+          <path d="M14 12h3v4h2v2h-5zM24 12h3v4h2v2h-5z"/>
+        </g>
+        <g class="stride">
+          <g class="tail">
+            <path fill="#f48a3e" d="M12 9H8V7H6V4H4v3H1V3h2V1h4v2h2v3h2v1h3v5h-2Z"/>
+            <path fill="#ffedca" d="M1 3h3v4H1Z"/>
+            <path fill="#a84427" d="M6 4h3v2H6zM9 7h2v3H9Z"/>
+          </g>
+          <path fill="#ffb657" d="M9 9h1V7h3V6h12v2h4v6h-3v2H10v-2H9Z"/>
+          <path fill="#bc542b" d="M13 6h2v4h-2zm4 0h2v5h-2zm4 0h2v3h-2zM9 12h3v2H9Z"/>
+          <path fill="#ffe7b4" d="M15 13h7v-2h5v4H15Z"/>
+          <path fill="#ffae52" d="M21 1h2v1h2v2h5V2h2V1h2v7h1v3h-2v2H23v-1h-2v-2h-1V7h1Z"/>
+          <path fill="#c96232" d="M22 3h1v1h1v1h-2zm10 0h1v2h-2V4h1zM26 4h1v2h-1zm2 0h1v2h-1z"/>
+          <path class="look" fill="#251716" d="M24 7h2v2h-2zm7 0h2v2h-2z"/>
+          <path fill="#ffedca" d="M25 10h8v2h-1v1h-7Z"/>
+          <path fill="#532a28" d="M28 9h2v1h-2zM27 11h1v1h-1zm3 0h1v1h-1Z"/>
+          <path class="whiskers" fill="#ffe5b3" d="M18 9h5v1h-5zm1 2h4v1h-4zm14-2h4v1h-4zm0 2h3v1h-3Z"/>
+        </g>
+        <g class="near">
+          <path fill="#ffa752" d="M10 13h3v4h-3zm11 0h3v4h-3z"/>
+          <path fill="#ffedca" d="M10 16h5v2h-5zm11 0h5v2h-5z"/>
+        </g>
       </g>
     </g>
   </g>
